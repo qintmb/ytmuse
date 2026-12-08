@@ -8573,6 +8573,7 @@ dependencies = [
  "minisign-verify",
  "serde_json",
  "sha1",
+ "sha2 0.10.9",
  "ureq",
  "windows 0.62.2",
 ]
