@@ -3,7 +3,14 @@
 set -euo pipefail
 
 COOKIE_FILE="${HOME}/Library/Application Support/ytmuse/cookie.txt"
-UV="${UV:-${HOME}/.local/bin/uv}"
+UV="${UV:-}"
+
+if [[ -z "$UV" ]]; then
+  UV="$(command -v uv 2>/dev/null || true)"
+fi
+if [[ -z "$UV" && -x "${HOME}/.local/bin/uv" ]]; then
+  UV="${HOME}/.local/bin/uv"
+fi
 
 if [[ ! -x "$UV" ]]; then
   echo "ytmuse-refresh: UV not found at $UV" >&2

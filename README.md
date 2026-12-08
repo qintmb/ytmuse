@@ -4,8 +4,8 @@
 </h1>
 
 <p align="center">
-  YouTube Music for Windows and Linux: a native desktop app and a terminal app,<br>
-  both with the official player running hidden behind them.
+  YouTube Music terminal client for macOS, Linux and Windows.<br>
+  Ratatui TUI, background service, InnerTube API and platform players.
 </p>
 
 <p align="center">
@@ -17,20 +17,22 @@
 
 ## ytmuse
 
-Its own native interface (Rust + Slint) with the official YouTube Music player running hidden behind it, so ads, YouTube Music Premium, your history and your yearly Recap work as usual.
+Desktop sources from YTune remain in the workspace. Primary ytmuse experience is the Rust ratatui terminal client.
 
 - Home, search, library, albums, artists and playlists in a native UI that follows the cover colors
 - Now Playing with synced lyrics, tray mini player with three sizes
 - Configurable global shortcuts
 - Optional notice for skippable ads (or skip automatically once YouTube offers it)
 - Discord Rich Presence, start with the system, in-app updates
-- Windows 10 / 11 and Linux (X11)
+- macOS: `mpv` + `yt-dlp`
+- Linux: WebKitGTK player
+- Windows: WebView2 player
 
 Releases are tagged `lite-v*`.
 
 ## YTune TUI
 
-YouTube Music in the terminal (`apps/ytune-tui`, ratatui), with the same official player behind it.
+YouTube Music in the terminal (`apps/ytune-tui`, ratatui), with a background service owning playback.
 
 - Real album covers in the terminal (Sixel, Kitty) and a theme taken from the cover
 - Home, search, library, albums, artists, playlists, queue and synced lyrics
@@ -38,19 +40,20 @@ YouTube Music in the terminal (`apps/ytune-tui`, ratatui), with the same officia
 - Keeps playing in the background after you close the terminal; quick commands:
 
 ```
-ytune                    # open the UI
-ytune play "daft punk"   # search and play
-ytune next | prev | pause | like
-ytune vol 40
-ytune status --json
-ytune off                # stop the background player
+ytmuse                    # open the UI
+ytmuse play "daft punk"   # search and play
+ytmuse next | prev | pause | like
+ytmuse vol 40
+ytmuse status --json
+ytmuse off                # stop the background player
 ```
 
 Releases are tagged `tui-v*`. More in [apps/ytune-tui/README.md](apps/ytune-tui/README.md).
 
-On macOS, ytmuse uses `mpv` and `yt-dlp` for terminal playback. Install them
-with Homebrew, then use [`tools/ytmuse-refresh`](tools/ytmuse-refresh) to
-refresh Brave cookies. See [docs/macos.md](docs/macos.md).
+On macOS, ytmuse uses `mpv` and `yt-dlp` for terminal playback. Install from
+source with [`scripts/install-macos.sh`](scripts/install-macos.sh), or install
+dependencies manually with Homebrew. Use [`tools/ytmuse-refresh`](tools/ytmuse-refresh)
+to refresh Brave cookies. See [docs/macos.md](docs/macos.md).
 
 ## Install
 
@@ -150,8 +153,10 @@ More details (data folder, differences from Windows) in [apps/ytune/LINUX.md](ap
 ### macOS
 
 ```bash
-brew install mpv yt-dlp
-cargo run --release -p ytmuse-tui
+git clone https://github.com/qintmb/ytmuse.git
+cd ytmuse
+./scripts/install-macos.sh
+ytmuse
 ```
 
 ## YTune Old
@@ -183,7 +188,7 @@ Works out of the box when the Discord desktop app is running. To use your own Di
 |---|---|---|---|
 | Language | Rust | Rust | Rust + TypeScript |
 | UI | Slint | ratatui (Sixel / Kitty covers) | Svelte 5 (Tauri 2) |
-| Player | Official web player, hidden (WebView2 / WebKitGTK) | Same | Official website in the window |
+| Player | Official web player, hidden (WebView2 / WebKitGTK) | macOS: mpv + yt-dlp; Linux: WebKitGTK; Windows: WebView2 | Official website in the window |
 | Discord RPC | discord-rich-presence | discord-rich-presence | discord-rich-presence |
 
 ## Privacy policy

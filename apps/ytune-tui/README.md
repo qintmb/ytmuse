@@ -1,27 +1,27 @@
-# YTune for the terminal
+# ytmuse for the terminal
 
-YouTube Music in the terminal, played by the official web player (hidden). A background service
-owns playback, so music keeps playing with no terminal open; the terminal UI and the quick
-commands are its clients.
+YouTube Music in the terminal. A background service owns playback, so music keeps playing with
+no terminal open; the terminal UI and quick commands are its clients. macOS playback uses mpv
+and yt-dlp; Linux and Windows keep their platform players.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `ytune` | Opens the terminal UI. Starts the service if needed and opens on Now Playing when something plays. Closing the UI never stops the music. |
-| `ytune on [--at-login]` | Starts the background service (no window). Does nothing if it is already running; `--at-login` prints nothing. |
-| `ytune off` | Stops the service: closes the player and frees its memory. |
-| `ytune play "<search>"` | Plays the first song found, followed by its radio. |
-| `ytune play` / `pause` / `toggle` / `stop` | Transport. `stop` pauses and goes back to the start. |
-| `ytune next` / `prev` | Next / previous track (`prev` restarts the track after 3 s). |
-| `ytune like` / `dislike` | Rates the playing track (needs a signed-in session). |
-| `ytune vol <0-100\|+N\|-N>` | Volume. |
-| `ytune seek <sec\|m:ss\|+N\|-N>` | Seek. |
-| `ytune status [--json]` | What is playing. |
-| `ytune queue [--json]` | The queue. |
-| `ytune version` / `--version` | Prints the version, without needing the service. |
-| `ytune login` | Opens the sign-in window from the service. |
-| `ytune --standalone` | The terminal UI with its own in-process player (no service), for debugging. |
+| `ytmuse` | Opens the terminal UI. Starts the service if needed and opens on Now Playing when something plays. Closing the UI never stops the music. |
+| `ytmuse on [--at-login]` | Starts the background service (no window). Does nothing if it is already running; `--at-login` prints nothing. |
+| `ytmuse off` | Stops the service: closes the player and frees its memory. |
+| `ytmuse play "<search>"` | Plays the first song found, followed by its radio. |
+| `ytmuse play` / `pause` / `toggle` / `stop` | Transport. `stop` pauses and goes back to the start. |
+| `ytmuse next` / `prev` | Next / previous track (`prev` restarts the track after 3 s). |
+| `ytmuse like` / `dislike` | Rates the playing track (needs a signed-in session). |
+| `ytmuse vol <0-100\|+N\|-N>` | Volume. |
+| `ytmuse seek <sec\|m:ss\|+N\|-N>` | Seek. |
+| `ytmuse status [--json]` | What is playing. |
+| `ytmuse queue [--json]` | The queue. |
+| `ytmuse version` / `--version` | Prints the version, without needing the service. |
+| `ytmuse login` | Opens the sign-in window from the service. |
+| `ytmuse --standalone` | The terminal UI with its own in-process player (no service), for debugging. |
 
 Exit codes: 0 ok, 1 error, 2 usage, 3 service not running.
 

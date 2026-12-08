@@ -3,10 +3,20 @@
 ytmuse runs its TUI natively in Terminal. Audio playback uses external `mpv`
 and `yt-dlp` processes.
 
-Install prerequisites:
+Install from source with Homebrew:
 
 ```sh
-brew install mpv yt-dlp
+./scripts/install-macos.sh
+```
+
+The installer runs `brew install mpv yt-dlp uv rust`, builds the `ytmuse`
+binary, and installs it to `~/.local/bin`.
+
+For manual setup:
+
+```sh
+brew install mpv yt-dlp uv rust
+cargo build --release -p ytmuse-tui
 ```
 
 Refresh YouTube Music cookies from Brave:
