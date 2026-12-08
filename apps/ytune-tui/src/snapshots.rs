@@ -442,7 +442,7 @@ fn palette_volume_and_seek() {
     typed(&mut st, "vol 50");
     let fx = st.update(key(KeyCode::Enter));
     assert_eq!(st.now.volume, 50);
-    assert!(fx.iter().any(|e| matches!(e, Effect::Player(PCmd::Cmd(c)) if c == "{op:'setVolume',args:[25]}")));
+    assert!(fx.iter().any(|e| matches!(e, Effect::Player(PCmd::Cmd(c)) if c == "{op:'setVolume',args:[50]}")));
     assert!(fx.iter().any(|e| matches!(e, Effect::SaveConfig)));
     st.update(key(KeyCode::Char(':')));
     typed(&mut st, "seek 1:30");

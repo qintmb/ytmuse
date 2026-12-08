@@ -245,8 +245,7 @@ impl State {
     }
 
     pub fn volume_fx(&self) -> Effect {
-        let f = self.now.volume as f32 / 100.0;
-        Effect::Player(PCmd::Cmd(format!("{{op:'setVolume',args:[{}]}}", (f * f * 100.0).round())))
+        Effect::Player(PCmd::Cmd(format!("{{op:'setVolume',args:[{}]}}", self.now.volume)))
     }
 
     pub fn set_volume(&mut self, v: i32) -> Vec<Effect> {
