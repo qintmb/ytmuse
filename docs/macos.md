@@ -9,9 +9,10 @@ Install from source with Homebrew:
 ./scripts/install-macos.sh
 ```
 
-The installer runs `brew install mpv yt-dlp uv rustup-init`, installs the Rust
+The installer installs only missing tools with Homebrew, installs the Rust
 toolchain with rustup when needed, builds the `ytmuse` binary, and installs it
-to `~/.local/bin`. This avoids Homebrew's large `rust` formula LLVM build.
+to `~/.local/bin`. It avoids upgrading existing formulae and avoids Homebrew's
+large `rust` formula LLVM build.
 
 For manual setup:
 

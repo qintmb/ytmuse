@@ -34,11 +34,14 @@ cd ytmuse
 ytmuse
 ```
 
-The installer runs:
+The installer installs only missing tools:
 
 ```sh
 brew install mpv yt-dlp uv rustup-init
 ```
+
+It does not upgrade existing Homebrew formulae. This matters on Intel Macs,
+where Homebrew may build missing or outdated formulae from source.
 
 Homebrew does not currently provide an official `ytmuse` formula. The script
 uses Homebrew for dependencies, then builds ytmuse from source.

@@ -6,7 +6,22 @@ if ! command -v brew >/dev/null 2>&1; then
     exit 1
 fi
 
-brew install mpv yt-dlp uv rustup-init
+ensure_tool() {
+    tool="$1"
+    formula="$2"
+    if command -v "$tool" >/dev/null 2>&1; then
+        printf '%s already installed\n' "$tool"
+    else
+        brew install "$formula"
+    fi
+}
+
+# Avoid upgrading existing formulae. Intel macOS may build large dependencies
+# from source when Homebrew has no compatible bottle.
+ensure_tool mpv mpv
+ensure_tool yt-dlp yt-dlp
+ensure_tool uv uv
+ensure_tool rustup-init rustup-init
 
 if ! command -v cargo >/dev/null 2>&1; then
     rustup-init -y --no-modify-path
