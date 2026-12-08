@@ -183,7 +183,7 @@ pub fn draw(f: &mut Frame, st: &State) {
         Overlay::None => {}
         Overlay::Help(scroll) => help(f, area, st, &th, *scroll),
         Overlay::Palette(inp, sel) => palette(f, area, &inp.text, inp.cursor, *sel, &th),
-        Overlay::ConfirmQuit => confirm(f, area, &ytune_core::i18n::tr("Há música tocando. Sair? (y/n)"), &th),
+        Overlay::ConfirmQuit => confirm(f, area, &ytune_core::i18n::tr("Sair e parar a música? (y/n)"), &th),
         Overlay::ConfirmLogout => confirm(f, area, &ytune_core::i18n::tr("Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"), &th),
     }
     fill_wide_continuations(f.buffer_mut());

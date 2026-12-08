@@ -51,6 +51,16 @@ fn state() -> State {
     st
 }
 
+#[test]
+fn remote_quit_asks_before_stopping_service() {
+    let mut st = state();
+    st.remote = true;
+    st.now.playing = true;
+    st.update(key(KeyCode::Char('q')));
+    assert!(matches!(st.overlay, Overlay::ConfirmQuit));
+    assert!(!st.quit);
+}
+
 fn render(st: &State, w: u16, h: u16) -> String {
     let mut t = Terminal::new(TestBackend::new(w, h)).unwrap();
     t.draw(|f| crate::ui::draw(f, st)).unwrap();

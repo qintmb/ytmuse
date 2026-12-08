@@ -114,8 +114,8 @@ msgstr "seleziona un pannello; doppio clic riproduce; la barra In riproduzione l
 msgid "Tocando: volta a navegar"
 msgstr "In riproduzione: torna alla navigazione"
 
-msgid "Há música tocando. Sair? (y/n)"
-msgstr "C'è musica in riproduzione. Uscire? (y/n)"
+msgid "Sair e parar a música? (y/n)"
+msgstr "Uscire e fermare la musica? (y/n)"
 
 msgid "Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"
 msgstr "Uscire da YouTube Music? Esce anche dall'app desktop. (y/n)"

@@ -114,8 +114,8 @@ msgstr "enfoca un panel; doble clic reproduce; la barra Reproduciendo abre Repro
 msgid "Tocando: volta a navegar"
 msgstr "Reproduciendo: volver a navegar"
 
-msgid "Há música tocando. Sair? (y/n)"
-msgstr "Hay música sonando. ¿Salir? (y/n)"
+msgid "Sair e parar a música? (y/n)"
+msgstr "¿Salir y detener la música? (y/n)"
 
 msgid "Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"
 msgstr "¿Cerrar sesión en YouTube Music? También cierra la sesión de la app de escritorio. (y/n)"

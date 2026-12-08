@@ -114,8 +114,8 @@ msgstr "active un panneau ; double clic lit ; la barre En lecture ouvre En lectu
 msgid "Tocando: volta a navegar"
 msgstr "En lecture : retour à la navigation"
 
-msgid "Há música tocando. Sair? (y/n)"
-msgstr "De la musique joue. Quitter ? (y/n)"
+msgid "Sair e parar a música? (y/n)"
+msgstr "Quitter et arrêter la musique ? (y/n)"
 
 msgid "Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"
 msgstr "Se déconnecter de YouTube Music ? Cela déconnecte aussi l'app de bureau. (y/n)"

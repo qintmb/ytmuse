@@ -114,8 +114,8 @@ msgstr "fokussiert einen Bereich; Doppelklick spielt ab; die Läuft-gerade-Leist
 msgid "Tocando: volta a navegar"
 msgstr "Läuft gerade: zurück zum Stöbern"
 
-msgid "Há música tocando. Sair? (y/n)"
-msgstr "Es läuft Musik. Beenden? (y/n)"
+msgid "Sair e parar a música? (y/n)"
+msgstr "Beenden und Musik stoppen? (y/n)"
 
 msgid "Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"
 msgstr "Von YouTube Music abmelden? Das meldet auch die Desktop-App ab. (y/n)"

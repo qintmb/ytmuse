@@ -114,8 +114,8 @@ msgstr "focuses a panel; double click plays; the Now Playing strip opens Now Pla
 msgid "Tocando: volta a navegar"
 msgstr "Now Playing: back to browsing"
 
-msgid "Há música tocando. Sair? (y/n)"
-msgstr "Music is playing. Quit? (y/n)"
+msgid "Sair e parar a música? (y/n)"
+msgstr "Quit and stop music? (y/n)"
 
 msgid "Sair do YouTube Music? Isso também sai do app de desktop. (y/n)"
 msgstr "Sign out of YouTube Music? This also signs out the desktop app. (y/n)"

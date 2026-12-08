@@ -542,9 +542,10 @@ fn run(cfg: config::Config, cfg_err: Option<String>, unicode: bool, standalone: 
     }
     ytune_core::log::log("quit", json!({}));
     if !standalone && result.is_ok() {
-        // closing the UI leaves the service playing: say how to stop it
-        let cmd = "ytmuse off";
-        println!("{}", ytune_core::i18n::trf("A música continua em segundo plano. Para parar: {}", &[&cmd]));
+        let (code, out) = service::cli::run(service::cli::Cli::Off, &service::ipc::endpoint(), &service::daemon::spawn_detached);
+        if code != 0 && !out.is_empty() {
+            eprintln!("ytmuse: {out}");
+        }
     }
     result
 }

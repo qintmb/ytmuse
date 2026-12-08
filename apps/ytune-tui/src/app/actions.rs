@@ -442,8 +442,7 @@ impl State {
             }
             Action::Redraw => vec![Effect::Clear],
             Action::Quit => {
-                // client mode: the service keeps playing after the terminal closes
-                if self.now.playing && !self.remote {
+                if self.now.playing || self.remote {
                     self.overlay = Overlay::ConfirmQuit;
                 } else {
                     self.quit = true;
