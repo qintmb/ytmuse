@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 /// Application id; also the data folder name.
-pub const APP_ID: &str = "io.github.netottt.ytune-lite";
+pub const APP_ID: &str = "io.github.ytmuse";
 
 /// Shared data folder: %LOCALAPPDATA%\<APP_ID> on Windows, $XDG_DATA_HOME/<APP_ID> (or
 /// ~/.local/share/<APP_ID>) elsewhere.

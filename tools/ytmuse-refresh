@@ -1,0 +1,43 @@
+#!/bin/bash
+# Refresh YouTube Music cookies from Brave, then launch ytmuse.
+set -euo pipefail
+
+COOKIE_FILE="${HOME}/Library/Application Support/ytmuse/cookie.txt"
+UV="${UV:-${HOME}/.local/bin/uv}"
+
+if [[ ! -x "$UV" ]]; then
+  echo "ytmuse-refresh: UV not found at $UV" >&2
+  exit 1
+fi
+
+echo "Refreshing YouTube Music cookie from Brave..."
+set +e
+COOKIE_STR=$("$UV" run --with browser-cookie3 --python 3.11 python - <<'PYEOF'
+import browser_cookie3
+
+cj = browser_cookie3.brave(domain_name="youtube.com")
+pairs = sorted((c.name, c.value) for c in cj if c.value)
+seen = set()
+deduped = []
+for name, value in pairs:
+    if name not in seen:
+        seen.add(name)
+        deduped.append((name, value))
+print("; ".join(f"{name}={value}" for name, value in deduped) + ";")
+PYEOF
+)
+status=$?
+set -e
+
+if [[ $status -ne 0 || -z "$COOKIE_STR" ]]; then
+  echo "ytmuse-refresh: Brave cookies unavailable or encrypted key inaccessible" >&2
+  echo "Open music.youtube.com in Brave, sign in, then retry." >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$COOKIE_FILE")"
+umask 077
+printf '%s' "$COOKIE_STR" > "$COOKIE_FILE"
+chmod 600 "$COOKIE_FILE"
+echo "Cookie refreshed (${#COOKIE_STR} chars)"
+exec ytmuse "$@"

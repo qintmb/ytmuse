@@ -119,7 +119,7 @@ pub fn path() -> PathBuf {
     #[cfg(windows)]
     let base = dirs::config_dir().map(|d| d.join(ytune_core::paths::APP_ID));
     #[cfg(not(windows))]
-    let base = dirs::config_dir().map(|d| d.join("ytune"));
+    let base = dirs::config_dir().map(|d| d.join("ytmuse"));
     base.unwrap_or_else(|| PathBuf::from(".")).join("tui.toml")
 }
 

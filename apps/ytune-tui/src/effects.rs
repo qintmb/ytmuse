@@ -26,7 +26,14 @@ pub struct Runner {
 impl Runner {
     pub fn new(tx: Sender<Msg>, discord: Option<ytune_core::discord::Discord>) -> Runner {
         let agent = agent();
-        Runner { api: Api::new(agent.clone()), agent, tx, player: None, discord, headless: false, offline: false, persist: true, fake_player: false, journal: None, remote: None }
+        let api = Api::new(agent.clone());
+        if let Ok(cookies) = ytune_core::auth::read_cookie_file(&ytune_core::auth::cookie_path()) {
+            let count = cookies.len();
+            let logged = ytune_core::player::is_logged(&cookies);
+            *api.cookies.lock().unwrap() = cookies;
+            ytune_core::log::log("auth", json!({ "source": "cookie-file", "count": count, "logged": logged }));
+        }
+        Runner { api, agent, tx, player: None, discord, headless: false, offline: false, persist: true, fake_player: false, journal: None, remote: None }
     }
 }
 
