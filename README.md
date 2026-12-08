@@ -1,214 +1,117 @@
-<h1 align="center">
-  <img src="apps/ytune/assets/icon-256.png" width="128" height="128" /><br>
-  ytmuse
-</h1>
+# ytmuse
 
-<p align="center">
-  YouTube Music terminal client for macOS, Linux and Windows.<br>
-  Ratatui TUI, background service, InnerTube API and platform players.
-</p>
+YouTube Music TUI for macOS, Linux and Windows.
 
-<p align="center">
-  <a href="https://netottt.github.io/YTune/"><b>Homepage</b></a> ·
-  <a href="https://github.com/NetoTTT/YTune/releases">Download</a>
-</p>
+ytmuse combines a ratatui terminal interface, background playback service,
+YouTube Music InnerTube API, and platform-specific audio players.
 
-> **Unofficial project.** YTune is not affiliated with, endorsed by, or sponsored by Google LLC, YouTube or Discord. "YouTube" and "YouTube Music" are trademarks of Google LLC. YTune plays music through the official music.youtube.com player; it does not download, modify or redistribute any content.
+[Releases](https://github.com/qintmb/ytmuse/releases) · [Source](https://github.com/qintmb/ytmuse)
 
-## ytmuse
+## How it works
 
-Desktop sources from YTune remain in the workspace. Primary ytmuse experience is the Rust ratatui terminal client.
-
-- Home, search, library, albums, artists and playlists in a native UI that follows the cover colors
-- Now Playing with synced lyrics, tray mini player with three sizes
-- Configurable global shortcuts
-- Optional notice for skippable ads (or skip automatically once YouTube offers it)
-- Discord Rich Presence, start with the system, in-app updates
-- macOS: `mpv` + `yt-dlp`
-- Linux: WebKitGTK player
-- Windows: WebView2 player
-
-Releases are tagged `lite-v*`.
-
-## YTune TUI
-
-YouTube Music in the terminal (`apps/ytune-tui`, ratatui), with a background service owning playback.
-
-- Real album covers in the terminal (Sixel, Kitty) and a theme taken from the cover
-- Home, search, library, albums, artists, playlists, queue and synced lyrics
-- Keyboard first (vim keys, command palette) with mouse support, in 5 languages
-- Keeps playing in the background after you close the terminal; quick commands:
-
-```
-ytmuse                    # open the UI
-ytmuse play "daft punk"   # search and play
-ytmuse next | prev | pause | like
-ytmuse vol 40
-ytmuse status --json
-ytmuse off                # stop the background player
+```text
+ytmuse TUI
+    │ Unix socket / named pipe
+background service
+    ├─ InnerTube API: search, library, lyrics, queue
+    └─ player
+         ├─ macOS: mpv + yt-dlp
+         ├─ Linux: WebKitGTK
+         └─ Windows: WebView2
 ```
 
-Releases are tagged `tui-v*`. More in [apps/ytune-tui/README.md](apps/ytune-tui/README.md).
+The service owns playback. Closing the TUI does not stop music.
 
-On macOS, ytmuse uses `mpv` and `yt-dlp` for terminal playback. Install from
-source with [`scripts/install-macos.sh`](scripts/install-macos.sh), or install
-dependencies manually with Homebrew. Use [`tools/ytmuse-refresh`](tools/ytmuse-refresh)
-to refresh Brave cookies. See [docs/macos.md](docs/macos.md).
+## macOS installation
 
-## Install
-
-Direct downloads (installer, `.zip`, `.deb`, `.tar.gz`) are on the [homepage](https://netottt.github.io/YTune/) and the [releases page](https://github.com/NetoTTT/YTune/releases). Package managers:
-
-### Windows (Scoop)
-
-```powershell
-scoop bucket add ytune https://github.com/NetoTTT/scoop-ytune
-scoop install ytune/ytune-tui   # terminal app: ytune-tui / ytune / yt
-scoop install ytune/ytune       # desktop app
-```
-
-winget packages (`NetoTTT.YTune`, `NetoTTT.YTune.TUI`) are under review.
-
-### Debian / Ubuntu / Mint (amd64)
+Homebrew support is available through the included installer. It installs
+Homebrew dependencies, builds ytmuse, and places the binary in `~/.local/bin`.
 
 ```sh
-curl -fsSL https://netottt.github.io/ytune-repo/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/ytune.gpg
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/ytune.gpg] https://netottt.github.io/ytune-repo/apt stable main" | sudo tee /etc/apt/sources.list.d/ytune.list
-sudo apt update
-sudo apt install ytune-tui y-tune   # terminal app, desktop app
-```
-
-### Arch Linux (x86_64)
-
-```sh
-curl -fsSL https://netottt.github.io/ytune-repo/key.gpg -o /tmp/ytune.gpg
-sudo pacman-key --add /tmp/ytune.gpg
-sudo pacman-key --lsign-key 1886B311C402E2B245AEEE0483A993B882C5DFB2
-```
-
-Add to `/etc/pacman.conf`:
-
-```ini
-[ytune]
-SigLevel = Required
-Server = https://netottt.github.io/ytune-repo/arch/$arch
-```
-
-```sh
-sudo pacman -Syu ytune-tui-bin ytune-bin
-```
-
-The repository signing key fingerprint is `1886B311C402E2B245AEEE0483A993B882C5DFB2`. Details: [netottt.github.io/ytune-repo](https://netottt.github.io/ytune-repo/).
-
-On Windows, the first run of a downloaded `ytune-tui.exe` offers to install it (commands `ytune` / `yt` on the PATH); `ytune-tui --install-icons` installs its icon font.
-
-## Building from source
-
-Only [Rust](https://rustup.rs/) is needed (no Node). The repository is a Cargo workspace: the desktop app is `apps/ytune` (package `ytune-lite`), the terminal app `apps/ytune-tui` (package `ytune-tui`, `cargo run --release -p ytune-tui`), shared code is in `crates/`.
-
-### Windows
-
-```bash
-git clone https://github.com/NetoTTT/YTune.git
-cd YTune
-cargo run --release -p ytune-lite            # run it
-```
-
-Installer (NSIS):
-
-```bash
-cargo install cargo-packager --locked
-cargo build --release -p ytune-lite
-cd apps/ytune
-cargo packager --release -f nsis -c Packager.toml   # installer in target/packages/
-```
-
-### Linux
-
-Packages (Debian, Ubuntu, Mint; use the equivalents on Fedora/Arch):
-
-```bash
-sudo apt install build-essential libwebkit2gtk-4.1-dev libgtk-3-dev     gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
-```
-
-Then:
-
-```bash
-git clone https://github.com/NetoTTT/YTune.git
-cd YTune
-cargo run --release -p ytune-lite            # run it (binary: target/release/ytune-lite)
-```
-
-`.deb`:
-
-```bash
-cargo install cargo-packager --version 0.11.8 --locked
-cargo build --release -p ytune-lite
-cd apps/ytune
-cargo packager --release -c Packager-linux.toml -f deb   # package in target/packages/
-```
-
-More details (data folder, differences from Windows) in [apps/ytune/LINUX.md](apps/ytune/LINUX.md).
-
-### macOS
-
-```bash
 git clone https://github.com/qintmb/ytmuse.git
 cd ytmuse
 ./scripts/install-macos.sh
 ytmuse
 ```
 
-## YTune Old
+The installer runs:
 
-The original app, kept in `old/` for reference and no longer distributed: the YouTube Music website in a native window (Tauri 2 + Svelte), with Discord Rich Presence and tray controls.
-
-- Loads YouTube Music in a native window — no Electron
-- Tray icon with a mini control popup (current song, seekable progress, controls, playlist queue)
-- Discord Rich Presence, minimizes to tray, single instance
-
-### Building
-
-Requires Rust and [Node.js](https://nodejs.org/) 18+ (on Linux also `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`).
-
-```bash
-cd YTune/old
-npm install
-npm run tauri build     # installer in old/src-tauri/target/release/bundle/
-npm run tauri dev       # development with hot-reload
+```sh
+brew install mpv yt-dlp uv rust
 ```
 
-## Discord Rich Presence
+Homebrew does not currently provide an official `ytmuse` formula. The script
+uses Homebrew for dependencies, then builds ytmuse from source.
 
-Works out of the box when the Discord desktop app is running. To use your own Discord application, replace `DISCORD_CLIENT_ID` in `crates/ytune-core/src/discord.rs` (YTune) or `old/src-tauri/src/discord.rs` (YTune Old).
+Refresh Brave cookies for signed-in API requests:
 
-## Tech stack
+```sh
+tools/ytmuse-refresh
+```
 
-| | YTune | YTune TUI | YTune Old |
-|---|---|---|---|
-| Language | Rust | Rust | Rust + TypeScript |
-| UI | Slint | ratatui (Sixel / Kitty covers) | Svelte 5 (Tauri 2) |
-| Player | Official web player, hidden (WebView2 / WebKitGTK) | macOS: mpv + yt-dlp; Linux: WebKitGTK; Windows: WebView2 | Official website in the window |
-| Discord RPC | discord-rich-presence | discord-rich-presence | discord-rich-presence |
+The helper writes `~/Library/Application Support/ytmuse/cookie.txt` with mode
+`0600`. It supports Homebrew `uv` and `~/.local/bin/uv`.
 
-## Privacy policy
+More details: [macOS guide](docs/macos.md).
 
-YTune does not collect, store or send any personal data or telemetry to the project or its developers. It has no servers of its own.
+## Commands
 
-The program connects only to the following services, and only to provide its features:
+```sh
+ytmuse                         # open TUI
+ytmuse play "daft punk"        # search and play
+ytmuse pause
+ytmuse next
+ytmuse vol 40
+ytmuse status --json
+ytmuse off                     # stop service
+```
 
-- **YouTube Music** (`music.youtube.com` and related Google domains): the official website is loaded in the app window. Your login and session stay in the local WebView2/WebKit profile on your computer and are governed by [Google's Privacy Policy](https://policies.google.com/privacy).
-- **Discord** (local IPC only, optional): when Discord Rich Presence is enabled, the current track title, artist, artwork and a link to the song are sent to the Discord client running on your computer, which shows them on your profile under [Discord's Privacy Policy](https://discord.com/privacy). It can be turned off in the settings.
-- **GitHub** (`github.com`): the apps check the project's Releases page for updates; YTune downloads signed update packages from there.
+Supported commands include `play`, `pause`, `toggle`, `stop`, `next`, `prev`,
+`like`, `dislike`, `vol`, `seek`, `status`, `queue`, `login`, `on`, and `off`.
 
-YTune and YTune TUI (not Old) also call YouTube Music's own web API (the same requests the website makes) to show home, search, library and lyrics, and loads cover images from Google's image servers.
+## Build from source
 
-Settings (such as popup position and preferences) are stored only locally on your computer.
+Requires Rust. The terminal package is `ytmuse-tui` and produces the `ytmuse`
+binary.
+
+```sh
+cargo build --release -p ytmuse-tui
+./target/release/ytmuse
+```
+
+## Platform notes
+
+### macOS
+
+- Install `mpv` and `yt-dlp` with Homebrew.
+- Playback uses mpv JSON IPC and yt-dlp stream extraction.
+- Brave cookie refresh uses `uv run` and `browser-cookie3`.
+- Private or region-restricted playback may need a future yt-dlp cookie-file adapter.
+
+### Linux
+
+Install WebKitGTK, GTK3, and GStreamer runtime packages before building.
+Playback requires an active graphical session.
+
+### Windows
+
+The existing WebView2 player remains available. Windows installation helpers
+are retained for the platform build.
+
+## Development
+
+```sh
+cargo test -p ytmuse-tui
+```
+
+The fake player is available for service tests and debugging.
+
+## Privacy
+
+ytmuse stores settings and cookies locally. It connects to YouTube Music for
+content and API data, and optionally to the local Discord client for Rich
+Presence. Cookie values are not written to logs.
 
 ## License
 
 [GPL-3.0](LICENSE)
-
-## Credits
-
-Developed with assistance from [Claude](https://claude.ai) (Anthropic).

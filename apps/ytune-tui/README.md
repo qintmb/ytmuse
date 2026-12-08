@@ -1,88 +1,57 @@
-# ytmuse for the terminal
+# ytmuse TUI
 
-YouTube Music in the terminal. A background service owns playback, so music keeps playing with
-no terminal open; the terminal UI and quick commands are its clients. macOS playback uses mpv
-and yt-dlp; Linux and Windows keep their platform players.
+Terminal YouTube Music client. A background service owns playback, so music
+continues after closing the interface.
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `ytmuse` | Opens the terminal UI. Starts the service if needed and opens on Now Playing when something plays. Closing the UI never stops the music. |
-| `ytmuse on [--at-login]` | Starts the background service (no window). Does nothing if it is already running; `--at-login` prints nothing. |
-| `ytmuse off` | Stops the service: closes the player and frees its memory. |
-| `ytmuse play "<search>"` | Plays the first song found, followed by its radio. |
-| `ytmuse play` / `pause` / `toggle` / `stop` | Transport. `stop` pauses and goes back to the start. |
-| `ytmuse next` / `prev` | Next / previous track (`prev` restarts the track after 3 s). |
-| `ytmuse like` / `dislike` | Rates the playing track (needs a signed-in session). |
-| `ytmuse vol <0-100\|+N\|-N>` | Volume. |
-| `ytmuse seek <sec\|m:ss\|+N\|-N>` | Seek. |
-| `ytmuse status [--json]` | What is playing. |
-| `ytmuse queue [--json]` | The queue. |
-| `ytmuse version` / `--version` | Prints the version, without needing the service. |
-| `ytmuse login` | Opens the sign-in window from the service. |
-| `ytmuse --standalone` | The terminal UI with its own in-process player (no service), for debugging. |
+```sh
+ytmuse                         # open the TUI
+ytmuse on                      # start service
+ytmuse off                     # stop service
+ytmuse play "daft punk"        # search and play
+ytmuse pause
+ytmuse next
+ytmuse vol 40
+ytmuse seek 1:30
+ytmuse status --json
+```
 
-Exit codes: 0 ok, 1 error, 2 usage, 3 service not running.
+Other commands: `toggle`, `stop`, `prev`, `like`, `dislike`, `queue`, and
+`login`.
 
-## Service
+## Architecture
 
-- Windows: named pipe `\\.\pipe\ytune-<user>`. Linux: `$XDG_RUNTIME_DIR/ytune.sock` (else in
-  the data folder); a stale socket is removed on start.
-- Protocol: one JSON object per line. Requests `{"id", "cmd", "args"}` get
-  `{"id", "ok", "data" | "error"}`. `{"cmd": "subscribe"}` answers the hello (with `proto`, the
-  protocol version) and then streams events: `state` (full snapshot), then `now`, `time` (at most
-  4 per second), `queue`, `session` and `toast`.
-- The service log is `service.log` in the data folder. Cookies are kept in memory only and never
-  logged; the terminal UI asks for them (`get_cookies`) to browse with the signed-in account.
-- Ads play normally. Skip only presses YouTube's own Skip button, after YouTube offers it (on
-  request, or automatically with the opt-in setting).
-- `YTUNE_FAKE_PLAYER=1` runs a fake player (no web view, no audio) for tests; `YTUNE_IPC`
-  overrides the pipe / socket path.
+- ratatui terminal UI
+- background service over a local Unix socket or Windows named pipe
+- InnerTube API for search, library, lyrics, and queue data
+- macOS player: mpv JSON IPC with yt-dlp
+- Linux player: WebKitGTK
+- Windows player: WebView2
 
-## Windows commands
+## macOS
 
-`ytune-tui --install` copies the running exe to `%LOCALAPPDATA%\Programs\YTune TUI` as
-`ytune.exe`, `yt.exe` (skipped when `yt` is already a command on `PATH`) and `ytune-tui.exe`, and
-adds that folder to the user `PATH` (new terminals pick it up). The icon font setup screen offers it
-once. The Windows Terminal "YTune" profile then starts the installed `ytune.exe`.
-`ytune-tui --uninstall` removes the copies and the `PATH` entry.
+From the repository root:
+
+```sh
+./scripts/install-macos.sh
+```
+
+The installer uses Homebrew for `mpv`, `yt-dlp`, `uv`, and Rust. See
+[docs/macos.md](../../docs/macos.md).
 
 ## Linux
 
-The player is WebKitGTK (the same engine and profile folder as the desktop app on Linux, so a
-sign-in made in either one is shared). It runs in its own GTK thread inside the service, in an
-off-screen window that is never shown.
+Install WebKitGTK, GTK3, and GStreamer runtime packages before building.
+Playback requires an active graphical session.
 
-**Runtime dependencies** (Debian / Ubuntu / Mint names):
-`libwebkit2gtk-4.1-0 libgtk-3-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav`
+```sh
+cargo build --release -p ytmuse-tui
+```
 
-**Install**
+## Development
 
-- `.deb`: `sudo apt install ./ytune-tui_<version>_amd64.deb` (pulls the dependencies; installs
-  `/usr/bin/ytune-tui` and the `ytune` / `yt` aliases).
-- Tarball: extract it and run `./install.sh` (copies the binary to `~/.local/bin` and links
-  `ytune` and `yt` to it; `yt` is skipped when another command has that name), or copy
-  `ytune-tui` anywhere on your `PATH`.
-
-**Build from source**: `sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev`, then
-`cargo build --release -p ytune-tui`.
-
-**Use**: `ytune on` starts the service, `ytune off` stops it; `ytune` opens the terminal UI. The
-data folder is `~/.local/share/io.github.netottt.ytune-lite/` (`service.log`, `webview/`), the
-socket `$XDG_RUNTIME_DIR/ytune.sock`.
-
-**Icon font**: `ytune-tui --install-icons` copies the font to `~/.local/share/fonts/` and runs
-`fc-cache`; fontconfig then uses it as a fallback in any terminal (restart the terminal once).
-`ytune-tui --uninstall-icons` removes it. Covers are drawn with Sixel / Kitty / iTerm2 graphics
-when the terminal supports them, else with half blocks.
-
-**Known limits**
-
-- Playback needs a graphical session (X11 or Wayland): the service must be started from it, or
-  with `DISPLAY` / `WAYLAND_DISPLAY` (and `XDG_RUNTIME_DIR`, `DBUS_SESSION_BUS_ADDRESS`) set. From a
-  plain SSH shell the service starts but the player fails (`tui-player-error` in `service.log`);
-  browsing still works.
-- Audio goes through GStreamer: without the plugins above, tracks load but stay silent or stall.
-- Running the desktop app and the service at the same time plays two players on one profile; stop
-  one of them.
+```sh
+cargo test -p ytmuse-tui
+cargo run -p ytmuse-tui
+```
