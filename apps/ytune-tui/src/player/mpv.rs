@@ -235,10 +235,10 @@ fn mpv_command(command: &str, args: &[&str]) -> Value {
 
 fn bridge_to_mpv(command: &str) -> Option<(&'static str, String, String)> {
     if command.contains("op:'pauseVideo'") {
-        return Some(("set", "pause".into(), "true".into()));
+        return Some(("set_property", "pause".into(), "true".into()));
     }
     if command.contains("op:'playVideo'") {
-        return Some(("set", "pause".into(), "false".into()));
+        return Some(("set_property", "pause".into(), "false".into()));
     }
     if command.contains("op:'seek'") {
         return Some(("seek", number_after(command, "t:")?, "absolute".into()));
@@ -287,11 +287,11 @@ mod tests {
         );
         assert_eq!(
             bridge_to_mpv("{op:'pauseVideo'}"),
-            Some(("set", "pause".into(), "true".into()))
+            Some(("set_property", "pause".into(), "true".into()))
         );
         assert_eq!(
             bridge_to_mpv("{op:'playVideo'}"),
-            Some(("set", "pause".into(), "false".into()))
+            Some(("set_property", "pause".into(), "false".into()))
         );
         assert_eq!(
             bridge_to_mpv("{op:'seek',t:42}"),

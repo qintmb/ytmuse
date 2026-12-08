@@ -1,7 +1,7 @@
 // The background service: one loop owning the session (headless State), the player and Discord,
 // fed by player events, InnerTube answers and IPC requests; state changes go out to subscribers.
 use super::{ipc, proto, session};
-use crate::app::{Msg, State};
+use crate::app::{Effect, Msg, State};
 use crate::effects::Runner;
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
@@ -33,6 +33,10 @@ enum In {
     App(Msg),
     Req { cmd: String, args: Value, reply: Sender<Result<Value, String>> },
     Sub(Sender<String>),
+}
+
+fn apply_cookie_file(st: &mut State, path: &std::path::Path) -> Vec<Effect> {
+    ytune_core::auth::read_cookie_file(path).map(|c| st.apply_cookies(c)).unwrap_or_default()
 }
 
 #[derive(Debug, PartialEq)]
@@ -94,7 +98,8 @@ pub fn run(opts: Opts) -> Result<(), StartError> {
     runner.persist = opts.persist;
     runner.fake_player = opts.fake;
     runner.journal = opts.journal;
-    let fx = st.init();
+    let mut fx = st.init();
+    fx.extend(apply_cookie_file(&mut st, &ytune_core::auth::cookie_path()));
     runner.run(fx, &st.cfg);
 
     let mut subs: Vec<Sender<String>> = vec![];
@@ -236,6 +241,17 @@ mod tests {
 
     fn song(id: &str) -> Value {
         json!({ "kind": "song", "videoId": id, "title": format!("Song {id}"), "artist": "Artist", "duration": "3:00" })
+    }
+
+    #[test]
+    fn cookie_file_marks_service_logged() {
+        let path = std::env::temp_dir().join(format!("ytmuse-cookie-test-{}", std::process::id()));
+        std::fs::write(&path, "SAPISID=session; SID=token;").unwrap();
+        let (mut st, _) = State::new(crate::config::Config::default(), None);
+        st.headless = true;
+        apply_cookie_file(&mut st, &path);
+        assert!(st.logged);
+        let _ = std::fs::remove_file(path);
     }
 
     pub fn start_test_service(tag: &str) -> (String, std::thread::JoinHandle<Result<(), StartError>>, crate::player::fake::Journal) {
