@@ -37,8 +37,9 @@ From the repository root:
 ./scripts/install-macos.sh
 ```
 
-The installer uses Homebrew for `mpv`, `yt-dlp`, `uv`, and Rust. See
-[docs/macos.md](../../docs/macos.md).
+The installer uses Homebrew for `mpv`, `yt-dlp`, and `uv`. If Cargo is
+missing, it installs Rust through the official prebuilt rustup installer, not
+Homebrew's Rust formula. See [docs/macos.md](../../docs/macos.md).
 
 ## Linux
 
