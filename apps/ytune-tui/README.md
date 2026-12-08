@@ -56,3 +56,11 @@ cargo build --release -p ytmuse-tui
 cargo test -p ytmuse-tui
 cargo run -p ytmuse-tui
 ```
+
+## Updating
+
+Open Settings and select `Verificar`. A compatible release changes the button
+to `Atualizar <version>`. Selecting it downloads the platform binary, checks
+its SHA-256 digest, replaces ytmuse, and restarts the TUI. Missing platform
+assets fall back to the [GitHub Releases](https://github.com/qintmb/ytmuse/releases)
+page for manual installation.

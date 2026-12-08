@@ -95,6 +95,16 @@ Add `~/.local/bin` to `PATH` if the `ytmuse` command is not found. Playback
 uses the Linux WebKitGTK player and requires an active desktop session.
 The macOS-only `ytmuse-refresh` helper is not available on Linux yet.
 
+## Updating
+
+Open Settings and choose `Verificar`. When a compatible stable GitHub Release
+exists, the row changes to `Atualizar <version>`. Select it to download the
+matching binary, verify its SHA-256 digest, replace the installed binary, and
+restart ytmuse. If no platform asset exists, use the [Release page](https://github.com/qintmb/ytmuse/releases) manually.
+
+Updates replace only the ytmuse binary. Runtime dependencies such as `mpv`,
+`yt-dlp`, and WebKitGTK remain managed by the platform installer.
+
 ## Commands
 
 ```sh
