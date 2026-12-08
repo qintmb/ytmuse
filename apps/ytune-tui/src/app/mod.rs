@@ -776,7 +776,7 @@ impl State {
                     return vec![];
                 }
                 let note = match r {
-                    Ok(Some(v)) => ytune_core::i18n::trf("Nova versão disponível: {} · baixe em {}", &[&v, "github.com/NetoTTT/YTune/releases"]),
+                    Ok(Some(v)) => ytune_core::i18n::trf("Nova versão disponível: {} · baixe em {}", &[&v, "github.com/qintmb/ytmuse/releases"]),
                     Ok(None) => ytune_core::i18n::tr("Você está na versão mais recente."),
                     Err(e) => ytune_core::i18n::trf("Não deu para verificar: {}", &[&e]),
                 };

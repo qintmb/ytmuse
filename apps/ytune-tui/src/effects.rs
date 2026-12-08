@@ -257,22 +257,21 @@ impl Runner {
     }
 }
 
-/// The newest published YTune TUI version: the highest `tui-v*` tag in the repo's releases feed
-/// (the Atom feed, not the REST API: that one allows 60 calls an hour per IP without a login).
+/// The newest published ytmuse version: the highest stable `v*` tag in the repo's releases feed.
 fn tui_latest(agent: &ureq::Agent) -> Result<Option<String>, String> {
-    let url = "https://github.com/NetoTTT/YTune/releases.atom";
+    let url = "https://github.com/qintmb/ytmuse/releases.atom";
     let mut r = agent.get(url).call().map_err(|e| e.to_string())?;
     let feed = r.body_mut().read_to_string().map_err(|e| e.to_string())?;
-    Ok(newest_tui(&feed))
+    Ok(newest_release(&feed))
 }
 
-fn newest_tui(feed: &str) -> Option<String> {
-    let mut best: Option<String> = None;
-    for part in feed.split("/releases/tag/tui-v").skip(1) {
+fn newest_release(feed: &str) -> Option<String> {
+    let mut best = None;
+    for part in feed.split("/releases/tag/v").skip(1) {
         let v: String = part.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();
         let v = v.trim_end_matches('.').to_string();
         if v.is_empty() || part[v.len()..].starts_with('-') {
-            continue; // pre-release tags like tui-v0.2.0-beta
+            continue;
         }
         if best.as_deref().is_none_or(|b| ytune_core::updater::is_newer(&v, b)) {
             best = Some(v);
@@ -284,12 +283,11 @@ fn newest_tui(feed: &str) -> Option<String> {
 #[cfg(test)]
 mod tui_update_tests {
     #[test]
-    fn picks_newest_tui_tag_only() {
-        let feed = r#"<link href="https://github.com/NetoTTT/YTune/releases/tag/tui-v0.1.1"/>
-            <link href="https://github.com/NetoTTT/YTune/releases/tag/tui-v0.2.0-beta"/>
-            <link href="https://github.com/NetoTTT/YTune/releases/tag/lite-v0.1.6"/>
-            <link href="https://github.com/NetoTTT/YTune/releases/tag/tui-v0.1.0"/>"#;
-        assert_eq!(super::newest_tui(feed).as_deref(), Some("0.1.1"));
-        assert_eq!(super::newest_tui("nothing"), None);
+    fn picks_newest_ytmuse_release() {
+        let feed = r#"<link href="https://github.com/qintmb/ytmuse/releases/tag/v0.1.5"/>
+            <link href="https://github.com/qintmb/ytmuse/releases/tag/v0.2.0-beta"/>
+            <link href="https://github.com/qintmb/ytmuse/releases/tag/v0.1.0"/>"#;
+        assert_eq!(super::newest_release(feed).as_deref(), Some("0.1.5"));
+        assert_eq!(super::newest_release("nothing"), None);
     }
 }
