@@ -244,7 +244,7 @@ fn bridge_to_mpv(command: &str) -> Option<(&'static str, String, String)> {
         return Some(("seek", number_after(command, "t:")?, "absolute".into()));
     }
     if command.contains("op:'setVolume'") {
-        return Some(("set", "volume".into(), number_after(command, "args:")?));
+        return Some(("set_property", "volume".into(), number_after(command, "args:")?));
     }
     None
 }
@@ -299,7 +299,7 @@ mod tests {
         );
         assert_eq!(
             bridge_to_mpv("{op:'setVolume',args:[64]}"),
-            Some(("set", "volume".into(), "64".into()))
+            Some(("set_property", "volume".into(), "64".into()))
         );
     }
 

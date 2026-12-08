@@ -57,6 +57,8 @@ tools/ytmuse-refresh
 
 The helper writes `~/Library/Application Support/ytmuse/cookie.txt` with mode
 `0600`. It supports Homebrew `uv` and `~/.local/bin/uv`.
+If the background service is already running, it restarts the service so the
+new cookies take effect.
 
 More details: [macOS guide](docs/macos.md).
 

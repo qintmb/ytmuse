@@ -47,4 +47,22 @@ umask 077
 printf '%s' "$COOKIE_STR" > "$COOKIE_FILE"
 chmod 600 "$COOKIE_FILE"
 echo "Cookie refreshed (${#COOKIE_STR} chars)"
-exec ytmuse "$@"
+
+YTMUSE_BIN="${YTMUSE_BIN:-}"
+if [[ -z "$YTMUSE_BIN" ]]; then
+  YTMUSE_BIN="$(command -v ytmuse 2>/dev/null || true)"
+fi
+if [[ -z "$YTMUSE_BIN" ]]; then
+  YTMUSE_BIN="${HOME}/.local/bin/ytmuse"
+fi
+if [[ ! -x "$YTMUSE_BIN" ]]; then
+  echo "ytmuse-refresh: ytmuse binary not found; set YTMUSE_BIN or add ~/.local/bin to PATH" >&2
+  exit 1
+fi
+
+# The service loads cookie.txt only at startup. Restart it so new cookies take effect.
+if "$YTMUSE_BIN" status --json >/dev/null 2>&1; then
+  echo "Restarting ytmuse service to apply refreshed cookies..."
+  "$YTMUSE_BIN" off >/dev/null
+fi
+exec "$YTMUSE_BIN" "$@"

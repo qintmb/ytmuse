@@ -29,7 +29,8 @@ tools/ytmuse-refresh
 ```
 
 The helper writes `~/Library/Application Support/ytmuse/cookie.txt` with mode
-`0600`, then starts ytmuse. Cookie values never enter logs.
+`0600`, restarts an already-running service so the new cookies take effect,
+then starts ytmuse. Cookie values never enter logs.
 
 The cookie file authenticates InnerTube requests. The first mpv adapter uses
 direct public YouTube Music URLs; private or region-restricted playback may
