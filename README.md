@@ -37,7 +37,7 @@ ytmuse
 The installer runs:
 
 ```sh
-brew install mpv yt-dlp uv rust
+brew install mpv yt-dlp uv rustup-init
 ```
 
 Homebrew does not currently provide an official `ytmuse` formula. The script

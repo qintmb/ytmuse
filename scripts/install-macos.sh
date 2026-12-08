@@ -6,7 +6,21 @@ if ! command -v brew >/dev/null 2>&1; then
     exit 1
 fi
 
-brew install mpv yt-dlp uv rust
+brew install mpv yt-dlp uv rustup-init
+
+if ! command -v cargo >/dev/null 2>&1; then
+    rustup-init -y --no-modify-path
+fi
+if [ -f "${HOME}/.cargo/env" ]; then
+    # shellcheck disable=SC1091
+    . "${HOME}/.cargo/env"
+fi
+
+if ! command -v cargo >/dev/null 2>&1; then
+    printf '%s\n' 'Rust cargo was not found after rustup-init.' >&2
+    exit 1
+fi
+
 cargo build --release -p ytmuse-tui
 
 bin_dir="${BIN_DIR:-${HOME}/.local/bin}"
