@@ -8538,6 +8538,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "ytmuse-tui"
+version = "0.1.5"
+dependencies = [
+ "dirs 6.0.0",
+ "gtk",
+ "image",
+ "libc",
+ "ratatui",
+ "ratatui-image",
+ "serde",
+ "serde_json",
+ "tao",
+ "toml 0.9.12+spec-1.1.0",
+ "unicode-segmentation",
+ "unicode-width 0.2.3",
+ "ureq",
+ "webkit2gtk",
+ "webview2-com",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+ "wry",
+ "ytune-core",
+]
+
+[[package]]
 name = "ytune-core"
 version = "0.1.0"
 dependencies = [
@@ -8590,31 +8615,6 @@ dependencies = [
  "tray-icon",
  "windows 0.62.2",
  "x11rb",
- "ytune-core",
-]
-
-[[package]]
-name = "ytune-tui"
-version = "0.1.5"
-dependencies = [
- "dirs 6.0.0",
- "gtk",
- "image",
- "libc",
- "ratatui",
- "ratatui-image",
- "serde",
- "serde_json",
- "tao",
- "toml 0.9.12+spec-1.1.0",
- "unicode-segmentation",
- "unicode-width 0.2.3",
- "ureq",
- "webkit2gtk",
- "webview2-com",
- "windows 0.62.2",
- "windows-core 0.62.2",
- "wry",
  "ytune-core",
 ]
 

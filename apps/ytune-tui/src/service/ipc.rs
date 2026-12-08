@@ -274,17 +274,26 @@ mod tests {
         let mut l = Listener::bind(&ep).unwrap();
         assert_eq!(Listener::bind(&ep).err(), Some(BindError::InUse));
         let t = std::thread::spawn(move || {
-            for _ in 0..2 {
+            let mut workers = Vec::new();
+            // The duplicate-bind probe opens a short-lived connection on Unix.
+            // Accept it alongside the two real clients so it cannot consume one
+            // of the test's protocol slots.
+            for _ in 0..3 {
                 let s = l.accept().unwrap();
-                let mut w = s.try_clone().unwrap();
-                let mut r = BufReader::new(s);
-                let mut line = String::new();
-                while r.read_line(&mut line).unwrap() > 0 {
-                    let v: serde_json::Value = serde_json::from_str(&line).unwrap();
-                    let out = super::super::proto::ok(&v["id"], serde_json::json!({ "echo": v["cmd"] }));
-                    w.write_all(format!("{out}\n").as_bytes()).unwrap();
-                    line.clear();
-                }
+                workers.push(std::thread::spawn(move || {
+                    let mut w = s.try_clone().unwrap();
+                    let mut r = BufReader::new(s);
+                    let mut line = String::new();
+                    while r.read_line(&mut line).unwrap() > 0 {
+                        let v: serde_json::Value = serde_json::from_str(&line).unwrap();
+                        let out = super::super::proto::ok(&v["id"], serde_json::json!({ "echo": v["cmd"] }));
+                        w.write_all(format!("{out}\n").as_bytes()).unwrap();
+                        line.clear();
+                    }
+                }));
+            }
+            for worker in workers {
+                worker.join().unwrap();
             }
         });
         let mut c = Client::connect(&ep).unwrap();

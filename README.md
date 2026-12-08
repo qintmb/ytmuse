@@ -1,6 +1,6 @@
 <h1 align="center">
   <img src="apps/ytune/assets/icon-256.png" width="128" height="128" /><br>
-  YTune
+  ytmuse
 </h1>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 > **Unofficial project.** YTune is not affiliated with, endorsed by, or sponsored by Google LLC, YouTube or Discord. "YouTube" and "YouTube Music" are trademarks of Google LLC. YTune plays music through the official music.youtube.com player; it does not download, modify or redistribute any content.
 
-## YTune
+## ytmuse
 
 Its own native interface (Rust + Slint) with the official YouTube Music player running hidden behind it, so ads, YouTube Music Premium, your history and your yearly Recap work as usual.
 

@@ -1,8 +1,8 @@
 [package]
-name = "ytune-tui"
+name = "ytmuse-tui"
 version = "0.1.5"
 edition = "2021"
-description = "YTune for the terminal: YouTube Music through the official web player"
+description = "ytmuse for the terminal: YouTube Music through mpv and yt-dlp"
 
 [dependencies]
 ytune-core = { path = "../../crates/ytune-core" }
@@ -33,5 +33,5 @@ webkit2gtk = { version = "=3.1.0", features = ["v2_38"] }
 libc = "0.2"
 
 [[bin]]
-name = "ytune-tui"
+name = "ytmuse"
 path = "src/main.rs"

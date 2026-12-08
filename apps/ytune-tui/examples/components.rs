@@ -1,23 +1,21 @@
 // Preview of the TUI component library (src/ui/components.rs) and the YTune icon font, printed in the
 // real terminal in the three tiers: cargo run --release -p ytune-tui --example components
 // The "YTune icons" rows need the font: ytune-tui --install-icons, then the "YTune" Windows Terminal profile.
-mod ui {
-    #[path = "../../src/ui/components.rs"]
-    pub mod components;
-    #[path = "../../src/ui/glyphs.rs"]
-    pub mod glyphs;
-    #[path = "../../src/ui/icons_gen.rs"]
-    #[allow(dead_code)]
-    pub mod icons_gen;
-    #[path = "../../src/ui/theme.rs"]
-    #[allow(dead_code)]
-    pub mod theme;
-}
+#[path = "../src/ui/components.rs"]
+mod components;
+#[path = "../src/ui/glyphs.rs"]
+mod glyphs;
+#[path = "../src/ui/icons_gen.rs"]
+#[allow(dead_code)]
+mod icons_gen;
+#[path = "../src/ui/theme.rs"]
+#[allow(dead_code)]
+mod theme;
 use ratatui::style::{Color, Modifier};
 use ratatui::text::Span;
-use ui::components::{self, Piece};
-use ui::glyphs::{self, Tier};
-use ui::theme::Theme;
+use components::Piece;
+use glyphs::Tier;
+use theme::Theme;
 
 const TH: Theme = Theme {
     accent: Color::Rgb(232, 120, 98),
