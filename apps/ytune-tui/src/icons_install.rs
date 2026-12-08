@@ -102,7 +102,7 @@ pub fn write_fragment() -> Result<(), String> {
     let profile = serde_json::json!({
         "profiles": [{
             "guid": crate::fontsetup::PROFILE_GUID,
-            "name": "YTune",
+            "name": "ytmuse",
             // a shell that starts the TUI, so quitting it leaves a prompt that keeps the icon font
             "commandline": format!("powershell.exe -NoLogo -NoExit -Command \"& '{}'\"", exe.display()),
             "font": { "face": "Cascadia Mono, YTune TUI Icons" },
@@ -126,7 +126,7 @@ pub fn install() -> Result<String, String> {
         reg(&["add", REG_KEY, "/v", REG_NAME, "/t", "REG_SZ", "/d", &font.to_string_lossy(), "/f"])?;
         activate(&font, true);
         write_fragment()?;
-        Ok(format!("Font installed: {}\nWindows Terminal profile \"YTune\" added (a shortcut): {}", font.display(), fragment_path().display()))
+        Ok(format!("Font installed: {}\nWindows Terminal profile \"ytmuse\" added (a shortcut): {}", font.display(), fragment_path().display()))
     }
     #[cfg(not(windows))]
     {
@@ -185,7 +185,7 @@ pub fn uninstall() -> Result<String, String> {
     {
         let _ = std::process::Command::new("fc-cache").arg("-f").status();
     }
-    Ok("YTune icons removed.".into())
+    Ok("ytmuse icons removed.".into())
 }
 
 /// The font is installed for this user: Windows: the HKCU Fonts value and its file; elsewhere: the

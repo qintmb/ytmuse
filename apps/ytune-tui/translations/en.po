@@ -611,11 +611,11 @@ msgstr "Command copied (if the terminal allows the clipboard)."
 
 # background service
 
-msgid "O serviço do YTune parou"
-msgstr "The YTune service stopped"
+msgid "O serviço do ytmuse parou"
+msgstr "The ytmuse service stopped"
 
-msgid "Versão do serviço incompatível ({}): rode ytune off e tente de novo"
-msgstr "Incompatible service version ({}): run ytune off and try again"
+msgid "Versão do serviço incompatível ({}): rode ytmuse off e tente de novo"
+msgstr "Incompatible service version ({}): run ytmuse off and try again"
 
 msgid "Falta o valor"
 msgstr "Missing value"
@@ -691,12 +691,12 @@ msgid "anterior"
 msgstr "previous"
 
 
-msgid "YTune TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para."
-msgstr "YTune TUI {} is installed in {}. Replace it with version {}? Background music stops."
+msgid "ytmuse TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para."
+msgstr "ytmuse TUI {} is installed in {}. Replace it with version {}? Background music stops."
 
 
-msgid "Instalar o YTune TUI {} em {}? Adiciona os comandos ytune e yt."
-msgstr "Install YTune TUI {} in {}? Adds the ytune and yt commands."
+msgid "Instalar o ytmuse TUI {} em {}? Adiciona os comandos ytmuse e yt."
+msgstr "Install ytmuse TUI {} in {}? Adds the ytmuse and yt commands."
 
 
 msgid "Abrindo a versão instalada…"

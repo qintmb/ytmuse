@@ -154,7 +154,7 @@ pub fn install() -> Result<String, String> {
     }
     if crate::icons_install::fragment_path().is_file() {
         crate::icons_install::write_fragment()?;
-        out.push("Windows Terminal \"YTune\" profile now starts the installed ytune.exe.".into());
+        out.push("Windows Terminal \"ytmuse\" profile now starts the installed ytmuse.exe.".into());
     }
     Ok(out.join("\n"))
 }
@@ -167,7 +167,7 @@ pub fn uninstall() -> Result<String, String> {
         let p = d.join(n);
         if p.is_file() {
             if let Err(e) = std::fs::remove_file(&p) {
-                out.push(format!("{}: {e} (still running? run `ytune off` and try again)", p.display()));
+                out.push(format!("{}: {e} (still running? run `ytmuse off` and try again)", p.display()));
             }
         }
     }
@@ -243,9 +243,9 @@ pub fn offer(cfg: &mut crate::config::Config, args: &[String]) -> Option<i32> {
     }
     let q = if have {
         let v = theirs.unwrap_or_else(|| tr("anterior"));
-        trf("YTune TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para.", &[&v, &dir().display().to_string(), me])
+        trf("ytmuse TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para.", &[&v, &dir().display().to_string(), me])
     } else {
-        trf("Instalar o YTune TUI {} em {}? Adiciona os comandos ytune e yt.", &[me, &dir().display().to_string()])
+        trf("Instalar o ytmuse TUI {} em {}? Adiciona os comandos ytmuse e yt.", &[me, &dir().display().to_string()])
     };
     let yes = tr("S");
     print!("{q} [{yes}/n] ");
@@ -271,7 +271,7 @@ pub fn offer(cfg: &mut crate::config::Config, args: &[String]) -> Option<i32> {
     match install() {
         Ok(m) => println!("{m}"),
         Err(e) => {
-            eprintln!("ytune-tui: {e}");
+            eprintln!("ytmuse: {e}");
             return None;
         }
     }

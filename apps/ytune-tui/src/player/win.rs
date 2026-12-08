@@ -22,7 +22,7 @@ const LEAN_CSS: &str = include_str!("../../../ytune/lean.css");
 pub fn spawn(dir: PathBuf, gpu_off: bool, emit: Emit) -> Result<EventLoopProxy<PCmd>, String> {
     let (tx, rx) = std::sync::mpsc::channel();
     std::thread::Builder::new()
-        .name("ytune-player".into())
+        .name("ytmuse-player".into())
         .spawn(move || run(dir, gpu_off, emit, tx))
         .map_err(|e| e.to_string())?;
     rx.recv_timeout(std::time::Duration::from_secs(30)).map_err(|e| format!("player thread: {e}"))?
@@ -169,7 +169,7 @@ impl Player {
                     return true;
                 }
                 let win = WindowBuilder::new()
-                    .with_title("YTune - sign in to YouTube Music")
+                    .with_title("ytmuse - sign in to YouTube Music")
                     .with_inner_size(LogicalSize::new(520.0, 720.0))
                     .build(target);
                 let win = match win {
@@ -234,7 +234,7 @@ fn run(dir: PathBuf, gpu_off: bool, emit: Emit, tx: std::sync::mpsc::Sender<Resu
     let mut el = EventLoopBuilder::<PCmd>::with_user_event().with_any_thread(true).build();
     let proxy = el.create_proxy();
     let window = match WindowBuilder::new()
-        .with_title("YTune player")
+        .with_title("ytmuse player")
         .with_visible(false)
         .with_decorations(false)
         .with_focused(false)

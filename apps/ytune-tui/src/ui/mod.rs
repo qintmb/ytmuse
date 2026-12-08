@@ -439,6 +439,6 @@ fn palette(f: &mut Frame, area: Rect, text: &str, cursor: usize, sel: usize, th:
 fn confirm(f: &mut Frame, area: Rect, msg: &str, th: &Theme) {
     let w = (msg.width() as u16 + 4).min(area.width.saturating_sub(2));
     let r = centered(area, w, 3);
-    let inner = boxed(f, r, "YTune", th);
+    let inner = boxed(f, r, "ytmuse", th);
     f.render_widget(Paragraph::new(msg.to_string()), inner);
 }

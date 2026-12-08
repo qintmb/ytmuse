@@ -1,8 +1,8 @@
-  YTune  ┄┄┄┄┄┄┄┄┄┄┄┄┄ │  Settings  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ 1/15
+  ytmuse  ┄┄┄┄┄┄┄┄┄┄┄┄ │  Settings  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ 1/15
    ⌂  Home             │   Appearance ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
    ⌕  Search           │   ▸ Theme                      ▐From cover▌ ▐Mono▌
    ▤  Library          │     Background                 ▐Theme▌ ▐Terminal▌
- ▸ ✱  Settings         │     Icons                      ▐Automatic▌ ▐YTune▌ ▐Unicode▌
+ ▸ ✱  Settings         │     Icons                      ▐Automatic▌ ▐ytmuse▌ ▐Unicode▌
    →  Sign in          │     Covers                     ▐Automatic▌ ▐Half blocks▌ ▐Off▌
  Playlists ┄┄┄┄┄┄┄┄┄┄┄ │
   :login               │   Playback ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄

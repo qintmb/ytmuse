@@ -32,9 +32,9 @@ impl State {
                 fx.extend(self.apply_cookies(c));
             }
             "gone" => {
-                self.player = PlayerState::BrowseOnly(tr("O serviço do YTune parou"));
+                self.player = PlayerState::BrowseOnly(tr("O serviço do ytmuse parou"));
                 self.now.playing = false;
-                self.toast(tr("O serviço do YTune parou"));
+                self.toast(tr("O serviço do ytmuse parou"));
             }
             _ => self.dirty = false,
         }

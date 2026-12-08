@@ -559,7 +559,7 @@ msgid "Pular em {}s"
 msgstr "Omitir en {}s"
 
 msgid "Ícones do ytmuse"
-msgstr "Iconos de YTune"
+msgstr "Iconos de ytmuse"
 
 msgid "O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."
 msgstr "ytmuse dibuja botones, bordes y teclas con su propia fuente de iconos (ytmuse TUI Icons)."
@@ -611,11 +611,11 @@ msgstr "Comando copiado (si la terminal permite el portapapeles)."
 
 # background service
 
-msgid "O serviço do YTune parou"
-msgstr "El servicio de YTune se detuvo"
+msgid "O serviço do ytmuse parou"
+msgstr "El servicio de ytmuse se detuvo"
 
-msgid "Versão do serviço incompatível ({}): rode ytune off e tente de novo"
-msgstr "Versión del servicio incompatible ({}): ejecuta ytune off e inténtalo de nuevo"
+msgid "Versão do serviço incompatível ({}): rode ytmuse off e tente de novo"
+msgstr "Versión del servicio incompatible ({}): ejecuta ytmuse off e inténtalo de nuevo"
 
 msgid "Falta o valor"
 msgstr "Falta el valor"
@@ -691,12 +691,12 @@ msgid "anterior"
 msgstr "anterior"
 
 
-msgid "YTune TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para."
-msgstr "YTune TUI {} está instalado en {}. ¿Reemplazarlo por la versión {}? La música en segundo plano se detiene."
+msgid "ytmuse TUI {} está instalado em {}. Substituir pela versão {}? A música em segundo plano para."
+msgstr "ytmuse TUI {} está instalado en {}. ¿Reemplazarlo por la versión {}? La música en segundo plano se detiene."
 
 
-msgid "Instalar o YTune TUI {} em {}? Adiciona os comandos ytune e yt."
-msgstr "¿Instalar YTune TUI {} en {}? Añade los comandos ytune y yt."
+msgid "Instalar o ytmuse TUI {} em {}? Adiciona os comandos ytmuse e yt."
+msgstr "¿Instalar ytmuse TUI {} en {}? Añade los comandos ytmuse y yt."
 
 
 msgid "Abrindo a versão instalada…"

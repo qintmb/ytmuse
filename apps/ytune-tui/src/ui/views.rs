@@ -96,7 +96,7 @@ pub fn nav(f: &mut Frame, r: Rect, st: &State, th: &Theme) {
     let n = SCREENS.len() + st.nav_playlists.len();
     let count = if st.focus == Focus::Nav && n > SCREENS.len() { Some(format!("{}/{}", st.nav_sel + 1, n)) } else { None };
     let t = tier(st);
-    let inner = panel(f, r, st, th, Focus::Nav, title_line(ptitle("YTune", true, st, th), false), count);
+    let inner = panel(f, r, st, th, Focus::Nav, title_line(ptitle("ytmuse", true, st, th), false), count);
     if inner.width == 0 || inner.height == 0 {
         return;
     }

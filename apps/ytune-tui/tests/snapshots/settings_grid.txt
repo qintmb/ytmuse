@@ -1,8 +1,8 @@
-  YTune  ┄┄┄┄┄┄┄┄┄┄┄┄┄ │  Configurações  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ 1/15
+  ytmuse  ┄┄┄┄┄┄┄┄┄┄┄┄ │  Configurações  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ 1/15
    ⌂  Início           │   Aparência ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
    ⌕  Buscar           │   ▸ Tema                       ▐Da capa▌ ▐Mono▌
    ▤  Biblioteca       │     Fundo                      ▐Do tema▌ ▐Do terminal▌
- ▸ ✱  Configurações    │     Ícones                     ▐Automático▌ ▐YTune▌ ▐Unicode▌
+ ▸ ✱  Configurações    │     Ícones                     ▐Automático▌ ▐ytmuse▌ ▐Unicode▌
    →  Entrar           │     Capas                      ▐Automático▌ ▐Meio-bloco▌ ▐Desligadas▌
  Playlists ┄┄┄┄┄┄┄┄┄┄┄ │
   :login               │   Reprodução ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄

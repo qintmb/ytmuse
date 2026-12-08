@@ -20,7 +20,7 @@ pub fn spawn(dir: PathBuf, emit: Emit) -> Result<Sender<PCmd>, String> {
     let (tx, rx) = std::sync::mpsc::channel::<PCmd>();
     let tx2 = tx.clone();
     std::thread::Builder::new()
-        .name("ytune-player".into())
+        .name("ytmuse-player".into())
         .spawn(move || run(dir, emit, tx2, rx, ctx_tx))
         .map_err(|e| e.to_string())?;
     ctx_rx.recv_timeout(Duration::from_secs(30)).map_err(|e| format!("player thread: {e}"))??;
@@ -30,7 +30,7 @@ pub fn spawn(dir: PathBuf, emit: Emit) -> Result<Sender<PCmd>, String> {
 /// Popup = override-redirect: never managed by the window manager, never in the taskbar, never focused.
 fn offscreen_window(w: i32, h: i32) -> gtk::Window {
     let win = gtk::Window::new(gtk::WindowType::Popup);
-    win.set_title("YTune player");
+    win.set_title("ytmuse player");
     win.set_accept_focus(false);
     win.set_default_size(w, h);
     win.move_(-4000, -4000);
@@ -130,7 +130,7 @@ impl Player {
             return;
         }
         let win = gtk::Window::new(gtk::WindowType::Toplevel);
-        win.set_title("YTune - sign in to YouTube Music");
+                win.set_title("ytmuse - sign in to YouTube Music");
         win.set_default_size(520, 720);
         win.set_position(gtk::WindowPosition::Center);
         let tx = self.tx.clone();

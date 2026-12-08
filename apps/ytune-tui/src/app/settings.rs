@@ -57,7 +57,7 @@ fn all_rows(st: &State) -> Vec<Row> {
         row("theme", "Aparência", "Tema", Kind::Choice(opts(&[("cover", "Da capa"), ("mono", "Mono")])), true, String::new()),
         row("background", "Aparência", "Fundo", Kind::Choice(opts(&[("theme", "Do tema"), ("terminal", "Do terminal")])), true, String::new()),
         // ascii stays available through tui.toml only
-        row("icons", "Aparência", "Ícones", Kind::Choice(opts(&[("auto", "Automático"), ("lite", "YTune"), ("unicode", "Unicode")])), true, String::new()),
+        row("icons", "Aparência", "Ícones", Kind::Choice(opts(&[("auto", "Automático"), ("lite", "ytmuse"), ("unicode", "Unicode")])), true, String::new()),
         row("covers", "Aparência", "Capas", Kind::Choice(opts(&[("auto", "Automático"), ("halfblocks", "Meio-bloco"), ("off", "Desligadas")])), true, String::new()),
         row("prefer_video", "Reprodução", "Tocar como", Kind::Choice(opts(&[("music", "Música"), ("video", "Vídeo")])), true, String::new()),
         row("auto_skip_ads", "Reprodução", "Pular anúncios", Kind::Toggle(c.auto_skip_ads), true, tr("aperta o Pular do YouTube quando ele aparece")),

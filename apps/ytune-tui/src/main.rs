@@ -78,8 +78,8 @@ fn main() {
         // a fake "listening" card for 15 s: checks the Discord connection without the web player
         let p = ytune_core::discord::Presence {
             video_id: "dQw4w9WgXcQ".into(),
-            title: "YTune TUI - Discord test".into(),
-            artist: "YTune".into(),
+            title: "ytmuse TUI - Discord test".into(),
+            artist: "ytmuse".into(),
             thumb: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg".into(),
             playing: true,
             start: ytune_core::discord::now_secs() - 30,
@@ -319,7 +319,7 @@ fn run(cfg: config::Config, cfg_err: Option<String>, unicode: bool, standalone: 
         st.toast(e);
     } else if standalone && player::gui_running() {
         // both can play on the shared profile; only warn
-        st.toast("The YTune desktop app is open too: pause it there to avoid two songs at once".to_string());
+        st.toast("The ytmuse desktop app is open too: pause it there to avoid two songs at once".to_string());
     }
     // like the desktop app: the worker always runs; the setting turns it on / off (and it keeps
     // reconnecting every 15 s while on, so Discord may start later)
