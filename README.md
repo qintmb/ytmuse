@@ -48,6 +48,10 @@ ytune off                # stop the background player
 
 Releases are tagged `tui-v*`. More in [apps/ytune-tui/README.md](apps/ytune-tui/README.md).
 
+On macOS, ytmuse uses `mpv` and `yt-dlp` for terminal playback. Install them
+with Homebrew, then use [`tools/ytmuse-refresh`](tools/ytmuse-refresh) to
+refresh Brave cookies. See [docs/macos.md](docs/macos.md).
+
 ## Install
 
 Direct downloads (installer, `.zip`, `.deb`, `.tar.gz`) are on the [homepage](https://netottt.github.io/YTune/) and the [releases page](https://github.com/NetoTTT/YTune/releases). Package managers:
@@ -142,6 +146,13 @@ cargo packager --release -c Packager-linux.toml -f deb   # package in target/pac
 ```
 
 More details (data folder, differences from Windows) in [apps/ytune/LINUX.md](apps/ytune/LINUX.md).
+
+### macOS
+
+```bash
+brew install mpv yt-dlp
+cargo run --release -p ytmuse-tui
+```
 
 ## YTune Old
 

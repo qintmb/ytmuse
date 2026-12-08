@@ -1,0 +1,29 @@
+# macOS playback
+
+ytmuse runs its TUI natively in Terminal. Audio playback uses external `mpv`
+and `yt-dlp` processes.
+
+Install prerequisites:
+
+```sh
+brew install mpv yt-dlp
+```
+
+Refresh YouTube Music cookies from Brave:
+
+```sh
+tools/ytmuse-refresh
+```
+
+The helper writes `~/Library/Application Support/ytmuse/cookie.txt` with mode
+`0600`, then starts ytmuse. Cookie values never enter logs.
+
+The cookie file authenticates InnerTube requests. The first mpv adapter uses
+direct public YouTube Music URLs; private or region-restricted playback may
+still require a future yt-dlp cookie-file adapter.
+
+Known limitations:
+
+- `mpv` and `yt-dlp` must remain installed on `PATH`.
+- Queue advancement is controlled by ytmuse; mpv currently loads one track at a time.
+- macOS spectrum and WebView login UI are unavailable.
