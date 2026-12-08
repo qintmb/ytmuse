@@ -1,6 +1,6 @@
 [package]
 name = "ytmuse-tui"
-version = "0.1.5"
+version = "0.1.6"
 edition = "2021"
 description = "ytmuse for the terminal: YouTube Music through mpv and yt-dlp"
 

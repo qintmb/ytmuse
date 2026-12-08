@@ -62,6 +62,39 @@ new cookies take effect.
 
 More details: [macOS guide](docs/macos.md).
 
+## Linux installation
+
+Linux is supported on Debian/Ubuntu systems with a graphical session. Install
+the native player dependencies, Rust, and command-line tools first:
+
+```sh
+sudo apt update
+sudo apt install -y \
+  build-essential pkg-config curl \
+  libgtk-3-dev libwebkit2gtk-4.1-dev \
+  libssl-dev libxdo-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+  gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad gstreamer1.0-libav \
+  mpv yt-dlp uv
+```
+
+Install Rust if `cargo` is missing, then build ytmuse:
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+git clone https://github.com/qintmb/ytmuse.git
+cd ytmuse
+cargo build --release -p ytmuse-tui
+install -Dm755 target/release/ytmuse "$HOME/.local/bin/ytmuse"
+ytmuse
+```
+
+Add `~/.local/bin` to `PATH` if the `ytmuse` command is not found. Playback
+uses the Linux WebKitGTK player and requires an active desktop session.
+The macOS-only `ytmuse-refresh` helper is not available on Linux yet.
+
 ## Commands
 
 ```sh
