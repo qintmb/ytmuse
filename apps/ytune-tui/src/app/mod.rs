@@ -87,8 +87,10 @@ pub enum Msg {
     Player(Value),
     Loaded(Req, Result<Value, String>),
     Cover(String, Result<Arc<Picture>, String>),
-    /// update check: the newest version on the feed, when newer than this build
-    Update(Result<Option<String>, String>),
+    /// update check: the newest compatible release, when newer than this build
+    Update(Result<Option<ytune_core::updater::ReleaseAsset>, String>),
+    /// verified update scheduled; success exits the TUI so the helper can relaunch it
+    UpdateInstalled(Result<(), String>),
     /// client mode: an event from the background service (see service::proto)
     Remote(Value),
     /// no terminal UI connected: the service fetched the playing cover for the Discord badge colour
@@ -139,6 +141,8 @@ pub enum Effect {
     BadgeColor(String),
     /// Configurações > Atualizações: check the update feed
     CheckUpdate,
+    /// Configurações > Atualizações: download and install a verified release
+    InstallUpdate(ytune_core::updater::ReleaseAsset),
     /// Discord worker on/off and its time bar ("full" | "elapsed" | "none")
     DiscordConfig(bool, String),
     SaveConfig,
@@ -776,12 +780,32 @@ impl State {
                     return vec![];
                 }
                 let note = match r {
-                    Ok(Some(v)) => ytune_core::i18n::trf("Nova versão disponível: {} · baixe em {}", &[&v, "github.com/qintmb/ytmuse/releases"]),
-                    Ok(None) => ytune_core::i18n::tr("Você está na versão mais recente."),
+                    Ok(Some(v)) => {
+                        self.settings.update = Some(v.clone());
+                        ytune_core::i18n::trf("Nova versão disponível: {}", &[&v.version])
+                    }
+                    Ok(None) => {
+                        self.settings.update = None;
+                        ytune_core::i18n::tr("Você está na versão mais recente.")
+                    }
                     Err(e) => ytune_core::i18n::trf("Não deu para verificar: {}", &[&e]),
                 };
                 self.settings.update_note = note.clone();
                 self.toast(note);
+                vec![]
+            }
+            Msg::UpdateInstalled(r) => {
+                match r {
+                    Ok(()) => {
+                        self.settings.update_note = ytune_core::i18n::tr("Atualizando…");
+                        self.toast(self.settings.update_note.clone());
+                        self.quit = true;
+                    }
+                    Err(e) => {
+                        self.settings.update_note = ytune_core::i18n::trf("Não foi possível atualizar: {}", &[&e]);
+                        self.toast(self.settings.update_note.clone());
+                    }
+                }
                 vec![]
             }
         }

@@ -1478,8 +1478,19 @@ fn settings_page_keys_mouse_and_saving() {
     let up = rows.iter().position(|r| r.id == "update").unwrap();
     let fx = st.settings_set(up, None);
     assert!(matches!(fx.as_slice(), [Effect::CheckUpdate]));
-    st.update(Msg::Update(Ok(Some("0.3.0".into()))));
+    let available = ytune_core::updater::ReleaseAsset {
+        version: "0.3.0".into(),
+        url: "https://github.com/qintmb/ytmuse/releases/download/v0.3.0/ytmuse".into(),
+        digest: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa".into(),
+        name: "ytmuse-v0.3.0-macos-x86_64".into(),
+    };
+    st.update(Msg::Update(Ok(Some(available.clone()))));
     assert!(st.settings.update_note.contains("0.3.0"));
+    let rows = crate::app::settings::rows(&st);
+    let up = rows.iter().position(|r| r.id == "update").unwrap();
+    assert!(matches!(&rows[up].kind, crate::app::settings::Kind::Button(label) if label.contains("Atual")));
+    let fx = st.settings_set(up, None);
+    assert!(matches!(fx.as_slice(), [Effect::InstallUpdate(a)] if a == &available));
     // the config round-trips through toml
     let text = toml::to_string(&st.cfg).unwrap();
     let back: crate::config::Config = toml::from_str(&text).unwrap();

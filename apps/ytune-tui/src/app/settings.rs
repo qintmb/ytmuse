@@ -10,6 +10,7 @@ pub struct SettingsState {
     /// cursor: index into the selectable rows
     pub sel: usize,
     pub update_note: String,
+    pub update: Option<ytune_core::updater::ReleaseAsset>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -69,7 +70,14 @@ fn all_rows(st: &State) -> Vec<Row> {
         row("badge_color", "Integrações", "Cor do curtido", Kind::Swatch(ytune_core::discord::BADGE_GRADIENTS.to_vec()), true, String::new()),
         row("autostart", "Integrações", "Iniciar com o sistema", Kind::Toggle(false), false, tr("em breve")),
         row("language", "Idioma", "Idioma", Kind::Choice(langs), true, String::new()),
-        row("update", "Atualizações", &format!("{} {}", tr("Versão"), if cfg!(test) { "0.0.0" } else { env!("CARGO_PKG_VERSION") }), Kind::Button(tr("Verificar")), true, st.settings.update_note.clone()),
+        row(
+            "update",
+            "Atualizações",
+            &format!("{} {}", tr("Versão"), if cfg!(test) { "0.0.0" } else { env!("CARGO_PKG_VERSION") }),
+            Kind::Button(st.settings.update.as_ref().map(|u| format!("{} {}", tr("Atualizar"), u.version)).unwrap_or_else(|| tr("Verificar"))),
+            true,
+            st.settings.update_note.clone(),
+        ),
         row(
             "account",
             "Conta",
@@ -178,6 +186,10 @@ impl State {
             }
             Kind::Button(_) => match r.id {
                 "update" => {
+                    if let Some(update) = self.settings.update.clone() {
+                        self.settings.update_note = tr("Baixando atualização…");
+                        return vec![Effect::InstallUpdate(update)];
+                    }
                     self.settings.update_note = tr("Verificando…");
                     vec![Effect::CheckUpdate]
                 }

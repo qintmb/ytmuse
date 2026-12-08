@@ -38,6 +38,13 @@ fn init_i18n(lang: &str) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if let Some(result) = ytune_core::updater::apply_update_args(&args) {
+        if let Err(e) = result {
+            eprintln!("ytmuse: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("ytmuse {}", env!("CARGO_PKG_VERSION"));
         return;

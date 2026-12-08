@@ -22,7 +22,6 @@ pub struct Runner {
     /// client mode: commands go to the service through this link
     pub remote: Option<crate::service::client::Link>,
 }
-
 impl Runner {
     pub fn new(tx: Sender<Msg>, discord: Option<ytune_core::discord::Discord>) -> Runner {
         let agent = agent();
@@ -36,7 +35,6 @@ impl Runner {
         Runner { api, agent, tx, player: None, discord, headless: false, offline: false, persist: true, fake_player: false, journal: None, remote: None }
     }
 }
-
 /// Requests the service never makes (browsing belongs to the client).
 fn browse_only(req: &Req) -> bool {
     matches!(req, Req::Home | Req::Search { .. } | Req::Suggest { .. } | Req::Page { .. } | Req::Library { .. } | Req::ListMore { .. } | Req::Lyrics { .. } | Req::NavPlaylists)
@@ -176,9 +174,17 @@ impl Runner {
                 Effect::CheckUpdate => {
                     let (agent, tx) = (self.agent.clone(), self.tx.clone());
                     std::thread::spawn(move || {
-                        // the TUI's own releases (tui-v*), not the desktop app's update feed
-                        let r = tui_latest(&agent).map(|v| v.filter(|v| ytune_core::updater::is_newer(v, env!("CARGO_PKG_VERSION"))));
+                        let r = ytune_core::updater::latest_release(&agent, env!("CARGO_PKG_VERSION"));
                         let _ = tx.send(Msg::Update(r));
+                    });
+                }
+                Effect::InstallUpdate(update) => {
+                    let (agent, tx) = (self.agent.clone(), self.tx.clone());
+                    std::thread::spawn(move || {
+                        let r = std::env::current_exe()
+                            .map_err(|e| e.to_string())
+                            .and_then(|target| ytune_core::updater::download_and_schedule(&agent, &update, &target));
+                        let _ = tx.send(Msg::UpdateInstalled(r));
                     });
                 }
                 Effect::SaveConfig if self.headless => {
@@ -254,40 +260,5 @@ impl Runner {
             }
         }
         clear
-    }
-}
-
-/// The newest published ytmuse version: the highest stable `v*` tag in the repo's releases feed.
-fn tui_latest(agent: &ureq::Agent) -> Result<Option<String>, String> {
-    let url = "https://github.com/qintmb/ytmuse/releases.atom";
-    let mut r = agent.get(url).call().map_err(|e| e.to_string())?;
-    let feed = r.body_mut().read_to_string().map_err(|e| e.to_string())?;
-    Ok(newest_release(&feed))
-}
-
-fn newest_release(feed: &str) -> Option<String> {
-    let mut best = None;
-    for part in feed.split("/releases/tag/v").skip(1) {
-        let v: String = part.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();
-        let v = v.trim_end_matches('.').to_string();
-        if v.is_empty() || part[v.len()..].starts_with('-') {
-            continue;
-        }
-        if best.as_deref().is_none_or(|b| ytune_core::updater::is_newer(&v, b)) {
-            best = Some(v);
-        }
-    }
-    best
-}
-
-#[cfg(test)]
-mod tui_update_tests {
-    #[test]
-    fn picks_newest_ytmuse_release() {
-        let feed = r#"<link href="https://github.com/qintmb/ytmuse/releases/tag/v0.1.5"/>
-            <link href="https://github.com/qintmb/ytmuse/releases/tag/v0.2.0-beta"/>
-            <link href="https://github.com/qintmb/ytmuse/releases/tag/v0.1.0"/>"#;
-        assert_eq!(super::newest_release(feed).as_deref(), Some("0.1.5"));
-        assert_eq!(super::newest_release("nothing"), None);
     }
 }
