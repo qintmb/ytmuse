@@ -21,10 +21,12 @@ ensure_tool() {
 ensure_tool mpv mpv
 ensure_tool yt-dlp yt-dlp
 ensure_tool uv uv
-ensure_tool rustup-init rustup-init
-
 if ! command -v cargo >/dev/null 2>&1; then
-    rustup-init -y --no-modify-path
+    if ! command -v curl >/dev/null 2>&1; then
+        printf '%s\n' 'curl is required to install Rust from rustup.rs.' >&2
+        exit 1
+    fi
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 fi
 if [ -f "${HOME}/.cargo/env" ]; then
     # shellcheck disable=SC1091

@@ -12,13 +12,13 @@ Install from source with Homebrew:
 The installer installs only missing tools with Homebrew, installs the Rust
 toolchain with rustup when needed, builds the `ytmuse` binary, and installs it
 to `~/.local/bin`. It avoids upgrading existing formulae and avoids Homebrew's
-large `rust` formula LLVM build.
+large `rust` and `rustup` formula source builds.
 
 For manual setup:
 
 ```sh
-brew install mpv yt-dlp uv rustup-init
-rustup-init -y --no-modify-path
+brew install mpv yt-dlp uv
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 cargo build --release -p ytmuse-tui
 ```
 
