@@ -86,6 +86,8 @@ pub fn parse_release(j: &Value, local: &str) -> Result<Option<ReleaseAsset>, Str
 pub fn latest_release(agent: &ureq::Agent, local: &str) -> Result<Option<ReleaseAsset>, String> {
     let mut r = agent
         .get("https://api.github.com/repos/qintmb/ytmuse/releases/latest")
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "ytmuse-update-check")
         .call()
         .map_err(|e| trf("falha ao buscar atualização: {}", &[&e.to_string()]))?;
     let j: Value = r

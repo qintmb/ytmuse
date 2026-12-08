@@ -788,7 +788,10 @@ impl State {
                         self.settings.update = None;
                         ytune_core::i18n::tr("Você está na versão mais recente.")
                     }
-                    Err(e) => ytune_core::i18n::trf("Não deu para verificar: {}", &[&e]),
+                    Err(e) => {
+                        self.settings.update = None;
+                        ytune_core::i18n::trf("Não deu para verificar: {} · baixe em {}", &[&e, "github.com/qintmb/ytmuse/releases"])
+                    }
                 };
                 self.settings.update_note = note.clone();
                 self.toast(note);
