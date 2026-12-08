@@ -156,7 +156,12 @@ fn handle_command(
                     _ => vec![],
                 };
                 if !args.is_empty() {
-                    let _ = write_command(writer, mpv_command(op, &args[1..]));
+                    let command = if op == "set_property" {
+                        property_command(&a, &b)
+                    } else {
+                        mpv_command(op, &args[1..])
+                    };
+                    let _ = write_command(writer, command);
                 }
             }
         }
@@ -232,6 +237,17 @@ fn mpv_command(command: &str, args: &[&str]) -> Value {
     let mut values = vec![Value::String(command.into())];
     values.extend(args.iter().map(|arg| Value::String((*arg).into())));
     json!({"command": values})
+}
+
+fn property_command(property: &str, value: &str) -> Value {
+    let value = if property == "pause" {
+        serde_json::json!(value == "true")
+    } else if let Ok(value) = value.parse::<f64>() {
+        serde_json::json!(value)
+    } else {
+        Value::String(value.into())
+    };
+    json!({"command":["set_property", property, value]})
 }
 
 fn bridge_to_mpv(command: &str) -> Option<(&'static str, String, String)> {
@@ -328,9 +344,10 @@ mod tests {
     #[test]
     fn writes_json_command_over_fake_ipc_socket() {
         assert_eq!(
-            mpv_command("set_property", &["pause", "true"]),
-            serde_json::json!({"command":["set_property","pause","true"]})
+            property_command("pause", "true"),
+            serde_json::json!({"command":["set_property","pause",true]})
         );
+        assert_eq!(property_command("volume", "64"), serde_json::json!({"command":["set_property","volume",64.0]}));
     }
 
     #[test]
