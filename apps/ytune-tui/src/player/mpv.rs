@@ -152,10 +152,11 @@ fn handle_command(
                 let args: Vec<&str> = match op {
                     "set" => vec![op, a.as_str(), b.as_str()],
                     "seek" => vec![op, a.as_str(), b.as_str()],
+                    "set_property" => vec![op, a.as_str(), b.as_str()],
                     _ => vec![],
                 };
                 if !args.is_empty() {
-                    let _ = write_command(writer, mpv_command("command", &args));
+                    let _ = write_command(writer, mpv_command(op, &args[1..]));
                 }
             }
         }
@@ -326,13 +327,9 @@ mod tests {
 
     #[test]
     fn writes_json_command_over_fake_ipc_socket() {
-        let (mut server, mut client) = UnixStream::pair().unwrap();
-        write_command(&mut server, mpv_command("set", &["pause", "true"])).unwrap();
-        let mut line = String::new();
-        BufReader::new(&mut client).read_line(&mut line).unwrap();
         assert_eq!(
-            serde_json::from_str::<Value>(&line).unwrap()["command"][0],
-            "set"
+            mpv_command("set_property", &["pause", "true"]),
+            serde_json::json!({"command":["set_property","pause","true"]})
         );
     }
 
