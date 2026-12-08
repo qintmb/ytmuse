@@ -11,6 +11,8 @@ use std::sync::Arc;
 pub mod fake;
 #[cfg(target_os = "linux")]
 mod linux;
+#[cfg(target_os = "macos")]
+mod mpv;
 #[cfg(windows)]
 mod win;
 
@@ -108,7 +110,15 @@ pub fn start(dir: std::path::PathBuf, _gpu_off: bool, emit: Emit) -> Result<Play
     Ok(PlayerHandle::new(Box::new(move |c| tx.send(c).is_ok())))
 }
 
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(target_os = "macos")]
+pub fn start(dir: std::path::PathBuf, gpu_off: bool, emit: Emit) -> Result<PlayerHandle, String> {
+    if fake_requested() {
+        return Ok(fake::start(emit, None));
+    }
+    mpv::start(dir, gpu_off, emit)
+}
+
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 pub fn start(_dir: std::path::PathBuf, _gpu_off: bool, emit: Emit) -> Result<PlayerHandle, String> {
     if fake_requested() {
         return Ok(fake::start(emit, None));
