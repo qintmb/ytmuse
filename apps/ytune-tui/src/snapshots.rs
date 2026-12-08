@@ -2631,11 +2631,11 @@ fn icon_font_setup_screen_keys() {
     let mut st = state();
     st.setup = Setup::for_state(FontState::NotInstalled, true, true);
     let out = sized(&mut st, 100, 30);
-    assert!(out.contains("Ícones do YTune") && out.contains("[I]  instalar agora") && out.contains("[U]") && !out.contains("Início"), "{out}");
+    assert!(out.contains("Ícones do ytmuse") && out.contains("[I]  instalar agora") && out.contains("[U]") && !out.contains("Início"), "{out}");
     // other keys do nothing; C copies the command
     assert!(st.update(k('j')).is_empty());
     let fx = st.update(k('c'));
-    assert!(matches!(&fx[..], [Effect::Setup(SetupOp::Copy(c))] if c == "ytune-tui --install-icons"));
+    assert!(matches!(&fx[..], [Effect::Setup(SetupOp::Copy(c))] if c == "ytmuse --install-icons"));
     // I installs, then asks about Windows Terminal (yes), then VS Code (Enter = no), then restart
     assert!(matches!(&st.update(k('i'))[..], [Effect::Setup(SetupOp::InstallFont)]));
     assert!(st.update(k('i')).is_empty(), "busy");
@@ -2662,9 +2662,9 @@ fn icon_font_setup_screen_keys() {
     st.update(k('i'));
     st.update(Msg::Player(json!({ "ev": "tui-setup", "p": { "op": "install", "ok": true, "msg": "" } })));
     assert_eq!(st.setup.as_ref().unwrap().stage, Stage::AskCmd);
-    assert!(render(&st, 100, 30).contains("Instalar os comandos ytune e yt"));
+    assert!(render(&st, 100, 30).contains("Instalar os comandos ytmuse e yt"));
     assert!(matches!(&st.update(key(KeyCode::Enter))[..], [Effect::Setup(SetupOp::InstallCmd)]));
-    st.update(Msg::Player(json!({ "ev": "tui-setup", "p": { "op": "cmd", "ok": true, "msg": "Installed ytune" } })));
+    st.update(Msg::Player(json!({ "ev": "tui-setup", "p": { "op": "cmd", "ok": true, "msg": "Installed ytmuse" } })));
     assert_eq!(st.setup.as_ref().unwrap().stage, Stage::AskWt);
     // n skips it
     let mut st = state();
@@ -2678,9 +2678,9 @@ fn icon_font_setup_screen_keys() {
     // terminals with no font setup still get the commands question alone; answering closes it
     let mut st = state();
     st.setup = Some(Setup::cmd_only());
-    assert!(render(&st, 100, 30).contains("Instalar os comandos ytune e yt"));
+    assert!(render(&st, 100, 30).contains("Instalar os comandos ytmuse e yt"));
     assert!(matches!(&st.update(key(KeyCode::Enter))[..], [Effect::Setup(SetupOp::InstallCmd)]));
-    st.update(Msg::Player(json!({ "ev": "tui-setup", "p": { "op": "cmd", "ok": true, "msg": "Installed ytune" } })));
+    st.update(Msg::Player(json!({ "ev": "tui-setup", "p": { "op": "cmd", "ok": true, "msg": "Installed ytmuse" } })));
     assert!(st.setup.is_none() && st.cfg.cmd_asked);
     let mut st = state();
     st.setup = Some(Setup::cmd_only());

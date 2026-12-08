@@ -558,11 +558,11 @@ msgstr "aide des touches"
 msgid "Pular em {}s"
 msgstr "Passer dans {}s"
 
-msgid "Ícones do YTune"
+msgid "Ícones do ytmuse"
 msgstr "Icônes de YTune"
 
-msgid "O YTune desenha botões, capas e teclas com uma fonte própria de ícones (YTune TUI Icons)."
-msgstr "YTune dessine boutons, bords et touches avec sa propre police d'icônes (YTune TUI Icons)."
+msgid "O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."
+msgstr "ytmuse dessine boutons, bords et touches avec sa propre police d'icônes (ytmuse TUI Icons)."
 
 msgid "Ela ainda não está instalada."
 msgstr "Elle n'est pas encore installée."
@@ -635,20 +635,20 @@ msgstr "La file d'attente est vide."
 msgid "Não deu para iniciar o serviço (veja {})"
 msgstr "Impossible de démarrer le service (voir {})"
 
-msgid "O YTune não está rodando. Use: ytune on"
-msgstr "YTune n'est pas lancé. Utilisez : ytune on"
+msgid "O ytmuse não está rodando. Use: ytmuse on"
+msgstr "ytmuse n'est pas lancé. Utilisez : ytmuse on"
 
-msgid "O YTune já está rodando."
-msgstr "YTune est déjà lancé."
+msgid "O ytmuse já está rodando."
+msgstr "ytmuse est déjà lancé."
 
-msgid "YTune ligado."
-msgstr "YTune est lancé."
+msgid "ytmuse ligado."
+msgstr "ytmuse est lancé."
 
-msgid "YTune desligado."
-msgstr "YTune est arrêté."
+msgid "ytmuse desligado."
+msgstr "ytmuse est arrêté."
 
-msgid "O YTune não está rodando."
-msgstr "YTune n'est pas lancé."
+msgid "O ytmuse não está rodando."
+msgstr "ytmuse n'est pas lancé."
 
 msgid "O serviço não parou a tempo"
 msgstr "Le service ne s'est pas arrêté à temps"
@@ -666,8 +666,8 @@ msgstr "manuelle"
 msgid "sincronizada"
 msgstr "synchronisée"
 
-msgid "Instalar os comandos ytune e yt (pasta do usuário + PATH)?"
-msgstr "Installer les commandes ytune et yt (dossier utilisateur + PATH) ?"
+msgid "Instalar os comandos ytmuse e yt (pasta do usuário + PATH)?"
+msgstr "Installer les commandes ytmuse et yt (dossier utilisateur + PATH) ?"
 
 msgid "Terminais novos passam a achar os comandos; nada precisa de administrador."
 msgstr "Les nouveaux terminaux trouvent les commandes ; aucun droit administrateur requis."

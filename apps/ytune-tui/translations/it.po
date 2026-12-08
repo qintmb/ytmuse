@@ -558,11 +558,11 @@ msgstr "aiuto tasti"
 msgid "Pular em {}s"
 msgstr "Salta tra {}s"
 
-msgid "Ícones do YTune"
+msgid "Ícones do ytmuse"
 msgstr "Icone di YTune"
 
-msgid "O YTune desenha botões, capas e teclas com uma fonte própria de ícones (YTune TUI Icons)."
-msgstr "YTune disegna pulsanti, bordi e tasti con un proprio font di icone (YTune TUI Icons)."
+msgid "O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."
+msgstr "ytmuse disegna pulsanti, bordi e tasti con un proprio font di icone (ytmuse TUI Icons)."
 
 msgid "Ela ainda não está instalada."
 msgstr "Non è ancora installato."
@@ -635,20 +635,20 @@ msgstr "La coda è vuota."
 msgid "Não deu para iniciar o serviço (veja {})"
 msgstr "Impossibile avviare il servizio (vedi {})"
 
-msgid "O YTune não está rodando. Use: ytune on"
-msgstr "YTune non è in esecuzione. Usa: ytune on"
+msgid "O ytmuse não está rodando. Use: ytmuse on"
+msgstr "ytmuse non è in esecuzione. Usa: ytmuse on"
 
-msgid "O YTune já está rodando."
-msgstr "YTune è già in esecuzione."
+msgid "O ytmuse já está rodando."
+msgstr "ytmuse è già in esecuzione."
 
-msgid "YTune ligado."
-msgstr "YTune attivato."
+msgid "ytmuse ligado."
+msgstr "ytmuse attivato."
 
-msgid "YTune desligado."
-msgstr "YTune disattivato."
+msgid "ytmuse desligado."
+msgstr "ytmuse disattivato."
 
-msgid "O YTune não está rodando."
-msgstr "YTune non è in esecuzione."
+msgid "O ytmuse não está rodando."
+msgstr "ytmuse non è in esecuzione."
 
 msgid "O serviço não parou a tempo"
 msgstr "Il servizio non si è fermato in tempo"
@@ -666,8 +666,8 @@ msgstr "manuale"
 msgid "sincronizada"
 msgstr "sincronizzata"
 
-msgid "Instalar os comandos ytune e yt (pasta do usuário + PATH)?"
-msgstr "Installare i comandi ytune e yt (cartella utente + PATH)?"
+msgid "Instalar os comandos ytmuse e yt (pasta do usuário + PATH)?"
+msgstr "Installare i comandi ytmuse e yt (cartella utente + PATH)?"
 
 msgid "Terminais novos passam a achar os comandos; nada precisa de administrador."
 msgstr "I nuovi terminali trovano i comandi; non servono permessi di amministratore."

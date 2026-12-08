@@ -1,4 +1,4 @@
-// YTune terminal edition. Same core and same hidden official YouTube Music web player as the desktop
+// ytmuse terminal edition. Shared InnerTube core and platform-specific player backends.
 // app: ads play normally and only YouTube's own Skip button is ever pressed (on user action or the
 // opt-in auto skip).
 mod app;
@@ -20,12 +20,12 @@ use serde_json::{json, Value};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-const USAGE: &str = "ytune-tui [--log=path] [--smoke] [--play-test VIDEO_ID [seconds]] [--version] [--help]
+const USAGE: &str = "ytmuse [--log=path] [--smoke] [--play-test VIDEO_ID [seconds]] [--version] [--help]
   --standalone       terminal UI with its own player, without the background service
-  --install-icons    install the icon font (and a Windows Terminal \"YTune\" shortcut profile)
+  --install-icons    install the icon font (and a Windows Terminal \"ytmuse\" shortcut profile)
     --wt-all-profiles  also add the font to every Windows Terminal profile (backup kept)
   --uninstall-icons  remove them
-  --install          Windows: add the ytune / yt commands (copies them to a per-user folder on the user PATH)
+  --install          Windows: add the ytmuse / yt commands (copies them to a per-user folder on the user PATH)
   --uninstall        remove them
   --unicode          plain Unicode icons for this run
   --smoke            load home + search through InnerTube and print a summary (no terminal UI)
@@ -39,7 +39,7 @@ fn init_i18n(lang: &str) {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--version" || a == "-V") {
-        println!("ytune-tui {}", env!("CARGO_PKG_VERSION"));
+        println!("ytmuse {}", env!("CARGO_PKG_VERSION"));
         return;
     }
     ytune_core::log::init(&ytune_core::log::arg("log", ""));
@@ -56,7 +56,7 @@ fn main() {
             match f() {
                 Ok(m) => println!("{m}"),
                 Err(e) => {
-                    eprintln!("ytune-tui: {e}");
+                    eprintln!("ytmuse: {e}");
                     std::process::exit(1);
                 }
             }
@@ -64,10 +64,10 @@ fn main() {
                 if args.iter().any(|a| a == "--wt-all-profiles") {
                     match icons_install::patch_wt_all() {
                         Ok(m) => println!("{m}"),
-                        Err(e) => eprintln!("ytune-tui: {e}"),
+                        Err(e) => eprintln!("ytmuse: {e}"),
                     }
                 } else if cfg!(windows) {
-                    println!("Windows Terminal: run with --wt-all-profiles to add the font to its profiles, or start ytune-tui for the setup screen.");
+                    println!("Windows Terminal: run with --wt-all-profiles to add the font to its profiles, or start ytmuse for the setup screen.");
                 }
                 println!("Close the terminal (all its windows) and open it again, once.");
             }
@@ -101,7 +101,7 @@ fn main() {
     }
     match service::cli::parse(&args) {
         Err(e) => {
-            eprintln!("ytune: {e}
+            eprintln!("ytmuse: {e}
 {}", service::cli::USAGE);
             std::process::exit(2);
         }
@@ -113,7 +113,7 @@ fn main() {
                 if code == 0 || json {
                     println!("{out}");
                 } else {
-                    eprintln!("ytune: {out}");
+                    eprintln!("ytmuse: {out}");
                 }
             }
             std::process::exit(code);
@@ -129,7 +129,7 @@ fn main() {
     let unicode = args.iter().any(|a| a == "--unicode");
     let standalone = args.iter().any(|a| a == "--standalone");
     if let Err(e) = run(cfg, cfg_err, unicode, standalone) {
-        eprintln!("ytune-tui: {e}");
+        eprintln!("ytmuse: {e}");
         std::process::exit(1);
     }
 }
@@ -543,7 +543,7 @@ fn run(cfg: config::Config, cfg_err: Option<String>, unicode: bool, standalone: 
     ytune_core::log::log("quit", json!({}));
     if !standalone && result.is_ok() {
         // closing the UI leaves the service playing: say how to stop it
-        let cmd = if cfg!(windows) && !cmd_install::installed() { "ytune-tui off" } else { "ytune off" };
+        let cmd = "ytmuse off";
         println!("{}", ytune_core::i18n::trf("A música continua em segundo plano. Para parar: {}", &[&cmd]));
     }
     result

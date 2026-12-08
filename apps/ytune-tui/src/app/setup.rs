@@ -38,7 +38,7 @@ pub fn yes_key() -> String {
     tr("S")
 }
 
-pub const INSTALL_CMD: &str = "ytune-tui --install-icons";
+pub const INSTALL_CMD: &str = "ytmuse --install-icons";
 
 #[derive(Debug)]
 pub struct Setup {

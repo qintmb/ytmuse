@@ -558,11 +558,11 @@ msgstr "ayuda de teclas"
 msgid "Pular em {}s"
 msgstr "Omitir en {}s"
 
-msgid "Ícones do YTune"
+msgid "Ícones do ytmuse"
 msgstr "Iconos de YTune"
 
-msgid "O YTune desenha botões, capas e teclas com uma fonte própria de ícones (YTune TUI Icons)."
-msgstr "YTune dibuja botones, bordes y teclas con su propia fuente de iconos (YTune TUI Icons)."
+msgid "O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."
+msgstr "ytmuse dibuja botones, bordes y teclas con su propia fuente de iconos (ytmuse TUI Icons)."
 
 msgid "Ela ainda não está instalada."
 msgstr "Todavía no está instalada."
@@ -635,20 +635,20 @@ msgstr "La cola está vacía."
 msgid "Não deu para iniciar o serviço (veja {})"
 msgstr "No se pudo iniciar el servicio (ver {})"
 
-msgid "O YTune não está rodando. Use: ytune on"
-msgstr "YTune no se está ejecutando. Usa: ytune on"
+msgid "O ytmuse não está rodando. Use: ytmuse on"
+msgstr "ytmuse no se está ejecutando. Usa: ytmuse on"
 
-msgid "O YTune já está rodando."
-msgstr "YTune ya se está ejecutando."
+msgid "O ytmuse já está rodando."
+msgstr "ytmuse ya se está ejecutando."
 
-msgid "YTune ligado."
-msgstr "YTune activado."
+msgid "ytmuse ligado."
+msgstr "ytmuse activado."
 
-msgid "YTune desligado."
-msgstr "YTune desactivado."
+msgid "ytmuse desligado."
+msgstr "ytmuse desactivado."
 
-msgid "O YTune não está rodando."
-msgstr "YTune no se está ejecutando."
+msgid "O ytmuse não está rodando."
+msgstr "ytmuse no se está ejecutando."
 
 msgid "O serviço não parou a tempo"
 msgstr "El servicio no se detuvo a tiempo"
@@ -666,8 +666,8 @@ msgstr "manual"
 msgid "sincronizada"
 msgstr "sincronizada"
 
-msgid "Instalar os comandos ytune e yt (pasta do usuário + PATH)?"
-msgstr "¿Instalar los comandos ytune y yt (carpeta del usuario + PATH)?"
+msgid "Instalar os comandos ytmuse e yt (pasta do usuário + PATH)?"
+msgstr "¿Instalar los comandos ytmuse y yt (carpeta del usuario + PATH)?"
 
 msgid "Terminais novos passam a achar os comandos; nada precisa de administrador."
 msgstr "Las terminales nuevas encuentran los comandos; nada requiere administrador."

@@ -79,15 +79,15 @@ impl Default for Config {
     }
 }
 
-const TEMPLATE: &str = r##"# YTune terminal edition settings. Delete this file to get the defaults back.
+const TEMPLATE: &str = r##"# ytmuse terminal settings. Delete this file to get the defaults back.
 theme = "cover"          # "cover" follows the cover art; "fixed" uses `preset` / [colors]
 preset = "mono"          # the Mono theme (with theme = "fixed"); covers fall back to it
 background = "theme"     # "terminal" keeps your terminal background (transparency)
 covers = "auto"          # auto | halfblocks | off
 language = "auto"        # auto | pt | en | es | de | fr | it
-icons = "auto"           # auto | lite | unicode | ascii. lite = YTune TUI Icons font (ytune-tui --install-icons).
+icons = "auto"           # auto | lite | unicode | ascii. lite = ytmuse TUI Icons font (ytmuse --install-icons).
                          # auto picks lite when the font is installed and the terminal uses it (Windows:
-                         # only inside the "YTune" Windows Terminal profile; Linux: font installed), else unicode
+                         # only inside the "ytmuse" Windows Terminal profile; Linux: font installed), else unicode
 auto_skip_ads = true     # presses YouTube's own Skip button once YouTube offers it (never blocks ads)
 discord_presence = true  # the song on your Discord profile (Discord desktop app)
 discord_bar = "full"     # full | elapsed | none

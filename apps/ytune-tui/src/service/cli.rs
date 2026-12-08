@@ -20,13 +20,13 @@ pub enum Cli {
     Version,
 }
 
-pub const USAGE: &str = "ytune [--standalone]           terminal UI (client of the background service)
-ytune on [--at-login] | off      start / stop the background service
-ytune play [\"search\"] | pause | toggle | stop | next | prev
-ytune like | dislike | login
-ytune vol <0-100|+N|-N>  |  seek <sec|m:ss|+N|-N>
-ytune status [--json]  |  queue [--json]
-ytune version  |  --version     print the version";
+pub const USAGE: &str = "ytmuse [--standalone]           terminal UI (client of the background service)
+ytmuse on [--at-login] | off      start / stop the background service
+ytmuse play [\"search\"] | pause | toggle | stop | next | prev
+ytmuse like | dislike | login
+ytmuse vol <0-100|+N|-N>  |  seek <sec|m:ss|+N|-N>
+ytmuse status [--json]  |  queue [--json]
+ytmuse version  |  --version     print the version";
 
 fn secs(s: &str) -> Option<f64> {
     match s.split_once(':') {
@@ -126,28 +126,28 @@ pub fn ensure_running(ep: &str, spawn: &dyn Fn() -> Result<(), String>) -> Resul
 }
 
 fn not_running(json: bool) -> (i32, String) {
-    (3, if json { json!({ "running": false }).to_string() } else { tr("O YTune não está rodando. Use: ytune on") })
+    (3, if json { json!({ "running": false }).to_string() } else { tr("O ytmuse não está rodando. Use: ytmuse on") })
 }
 
 /// Runs a quick command: (exit code, what to print).
 pub fn run(c: Cli, ep: &str, spawn: &dyn Fn() -> Result<(), String>) -> (i32, String) {
     match c {
         Cli::Service => (2, String::new()),
-        Cli::Version => (0, format!("ytune-tui {}", env!("CARGO_PKG_VERSION"))),
+        Cli::Version => (0, format!("ytmuse {}", env!("CARGO_PKG_VERSION"))),
         Cli::On { at_login } => match ensure_running(ep, spawn) {
             Ok(_) if at_login => (0, String::new()),
-            Ok(false) => (0, tr("O YTune já está rodando.")),
-            Ok(true) => (0, tr("YTune ligado.")),
+            Ok(false) => (0, tr("O ytmuse já está rodando.")),
+            Ok(true) => (0, tr("ytmuse ligado.")),
             Err(e) => (1, e),
         },
         Cli::Off => {
-            let Ok(mut cl) = ipc::Client::connect(ep) else { return (0, tr("O YTune não está rodando.")) };
+            let Ok(mut cl) = ipc::Client::connect(ep) else { return (0, tr("O ytmuse não está rodando.")) };
             if let Err(e) = cl.call("shutdown", json!({})) {
                 return (1, e);
             }
             drop(cl);
             if ipc::wait_until(|| ipc::alive(ep).is_none(), Duration::from_secs(10)) {
-                (0, tr("YTune desligado."))
+                (0, tr("ytmuse desligado."))
             } else {
                 (1, tr("O serviço não parou a tempo"))
             }
@@ -211,7 +211,7 @@ mod tests {
         assert!(parse(&a("dance")).is_err());
         // the version never needs the service
         let spawn = || Ok(());
-        assert_eq!(run(Cli::Version, "unused", &spawn), (0, format!("ytune-tui {}", env!("CARGO_PKG_VERSION"))));
+        assert_eq!(run(Cli::Version, "unused", &spawn), (0, format!("ytmuse {}", env!("CARGO_PKG_VERSION"))));
     }
 
     #[test]
@@ -241,9 +241,9 @@ mod tests {
         };
         assert_eq!(run(Cli::Status { json: true }, &ep, &spawn).0, 3);
         assert_eq!(run(Cli::Cmd("next".into(), json!({})), &ep, &spawn).0, 3);
-        assert_eq!(run(Cli::Off, &ep, &spawn), (0, tr("O YTune não está rodando.")));
-        assert_eq!(run(Cli::On { at_login: false }, &ep, &spawn), (0, tr("YTune ligado.")));
-        assert_eq!(run(Cli::On { at_login: false }, &ep, &spawn), (0, tr("O YTune já está rodando.")));
+        assert_eq!(run(Cli::Off, &ep, &spawn), (0, tr("O ytmuse não está rodando.")));
+        assert_eq!(run(Cli::On { at_login: false }, &ep, &spawn), (0, tr("ytmuse ligado.")));
+        assert_eq!(run(Cli::On { at_login: false }, &ep, &spawn), (0, tr("O ytmuse já está rodando.")));
         assert_eq!(run(Cli::On { at_login: true }, &ep, &spawn), (0, String::new()));
         let (code, out) = run(Cli::Status { json: true }, &ep, &spawn);
         assert_eq!(code, 0);
@@ -251,7 +251,7 @@ mod tests {
         assert_eq!(run(Cli::Status { json: false }, &ep, &spawn).1, tr("Nada tocando."));
         assert_eq!(run(Cli::Queue { json: false }, &ep, &spawn).1, tr("Fila vazia."));
         assert_eq!(run(Cli::Cmd("vol".into(), json!({ "v": 33 })), &ep, &spawn), (0, "vol 33%".into()));
-        assert_eq!(run(Cli::Off, &ep, &spawn), (0, tr("YTune desligado.")));
+        assert_eq!(run(Cli::Off, &ep, &spawn), (0, tr("ytmuse desligado.")));
         handle.lock().unwrap().take().unwrap().join().unwrap().unwrap();
         assert_eq!(run(Cli::Status { json: false }, &ep, &spawn).0, 3);
     }

@@ -22,7 +22,7 @@ pub fn draw(f: &mut Frame, area: Rect, st: &State, th: &Theme) {
     let dim = Style::default().fg(th.dim);
     let text = Style::default().fg(th.fg);
     let mut lines: Vec<Line> = vec![
-        Line::from(Span::styled(tr("Ícones do YTune"), Style::default().fg(th.accent).add_modifier(Modifier::BOLD))),
+        Line::from(Span::styled(tr("Ícones do ytmuse"), Style::default().fg(th.accent).add_modifier(Modifier::BOLD))),
         Line::from(""),
     ];
     let para = |lines: &mut Vec<Line>, s: String, st: Style| lines.push(Line::from(Span::styled(s, st)));
@@ -34,7 +34,7 @@ pub fn draw(f: &mut Frame, area: Rect, st: &State, th: &Theme) {
     };
     match s.stage {
         Stage::Intro => {
-            para(&mut lines, tr("O YTune desenha botões, capas e teclas com uma fonte própria de ícones (YTune TUI Icons)."), text);
+            para(&mut lines, tr("O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."), text);
             let why = match s.state {
                 FontState::NotInstalled => tr("Ela ainda não está instalada."),
                 _ => tr("Ela está instalada, mas este terminal não a usa."),
@@ -47,7 +47,7 @@ pub fn draw(f: &mut Frame, area: Rect, st: &State, th: &Theme) {
             choice(&mut lines, "Q", tr("sair"));
         }
         Stage::AskCmd => {
-            para(&mut lines, tr("Instalar os comandos ytune e yt (pasta do usuário + PATH)?"), text);
+            para(&mut lines, tr("Instalar os comandos ytmuse e yt (pasta do usuário + PATH)?"), text);
             para(&mut lines, tr("Terminais novos passam a achar os comandos; nada precisa de administrador."), dim);
             lines.push(Line::from(""));
             choice(&mut lines, &crate::app::setup::yes_key(), tr("sim"));

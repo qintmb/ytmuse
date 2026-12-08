@@ -558,11 +558,11 @@ msgstr "Tastenhilfe"
 msgid "Pular em {}s"
 msgstr "Überspringen in {}s"
 
-msgid "Ícones do YTune"
+msgid "Ícones do ytmuse"
 msgstr "YTune-Symbole"
 
-msgid "O YTune desenha botões, capas e teclas com uma fonte própria de ícones (YTune TUI Icons)."
-msgstr "YTune zeichnet Knöpfe, Kappen und Tasten mit einer eigenen Symbolschrift (YTune TUI Icons)."
+msgid "O ytmuse desenha botões, capas e teclas com uma fonte própria de ícones (ytmuse TUI Icons)."
+msgstr "ytmuse zeichnet Knöpfe, Kappen und Tasten mit einer eigenen Symbolschrift (ytmuse TUI Icons)."
 
 msgid "Ela ainda não está instalada."
 msgstr "Sie ist noch nicht installiert."
@@ -635,20 +635,20 @@ msgstr "Die Warteschlange ist leer."
 msgid "Não deu para iniciar o serviço (veja {})"
 msgstr "Der Dienst konnte nicht gestartet werden (siehe {})"
 
-msgid "O YTune não está rodando. Use: ytune on"
-msgstr "YTune läuft nicht. Verwende: ytune on"
+msgid "O ytmuse não está rodando. Use: ytmuse on"
+msgstr "ytmuse läuft nicht. Verwende: ytmuse on"
 
-msgid "O YTune já está rodando."
-msgstr "YTune läuft bereits."
+msgid "O ytmuse já está rodando."
+msgstr "ytmuse läuft bereits."
 
-msgid "YTune ligado."
-msgstr "YTune ist an."
+msgid "ytmuse ligado."
+msgstr "ytmuse ist an."
 
-msgid "YTune desligado."
-msgstr "YTune ist aus."
+msgid "ytmuse desligado."
+msgstr "ytmuse ist aus."
 
-msgid "O YTune não está rodando."
-msgstr "YTune läuft nicht."
+msgid "O ytmuse não está rodando."
+msgstr "ytmuse läuft nicht."
 
 msgid "O serviço não parou a tempo"
 msgstr "Der Dienst wurde nicht rechtzeitig beendet"
@@ -666,8 +666,8 @@ msgstr "manuell"
 msgid "sincronizada"
 msgstr "synchron"
 
-msgid "Instalar os comandos ytune e yt (pasta do usuário + PATH)?"
-msgstr "Die Befehle ytune und yt installieren (Benutzerordner + PATH)?"
+msgid "Instalar os comandos ytmuse e yt (pasta do usuário + PATH)?"
+msgstr "Die Befehle ytmuse und yt installieren (Benutzerordner + PATH)?"
 
 msgid "Terminais novos passam a achar os comandos; nada precisa de administrador."
 msgstr "Neue Terminals finden die Befehle; keine Administratorrechte nötig."
